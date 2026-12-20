@@ -129,10 +129,17 @@ your local changes to it.
 
 ## Versions
 
-- **v1.0** is the first public release.
-- New versions are tested as release candidates first: **v1.1 RC1**, **v1.1 RC2**, **v1.1 RC3** and so on, until one becomes **v1.1**.
+**v1.0** is the first public release. See [CHANGELOG.md](CHANGELOG.md) for what's in each release.
 
-See [CHANGELOG.md](CHANGELOG.md) for what's in each release.
+## Full disclosure
+
+Scrape Expectations was made almost entirely with AI. The code, tests and documentation
+were written by an AI coding assistant, working from my ideas and requests. I decided
+what the app should do and how it should behave, tested it on my own media, and reported
+anything that went wrong so it could be fixed.
+
+It has been tested on a lot of real-world files, but as with any software, please keep
+backups of anything you care about. Every rename can be undone from within the app.
 
 ## Credits
 

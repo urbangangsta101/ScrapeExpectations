@@ -1,7 +1,5 @@
 # Changelog
 
-New versions are tested as release candidates first (v1.1 RC1, RC2, RC3 and so on) before becoming a full release (v1.1).
-
 ## v1.0
 
 The first public release of Scrape Expectations: a media renamer and organiser for TV shows, movies and music, for Windows and Linux.
