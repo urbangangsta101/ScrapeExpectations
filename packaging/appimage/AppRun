@@ -1,0 +1,18 @@
+#!/bin/sh
+# Starts Scrape Expectations from inside its AppImage.
+here="$(dirname "$(readlink -f "$0")")"
+# The window uses the system's WebKitGTK; say so clearly if it isn't installed.
+if ! (ldconfig -p 2>/dev/null || /sbin/ldconfig -p 2>/dev/null) | grep -q 'libwebkit2gtk-4.1.so.0'; then
+  msg="Scrape Expectations needs WebKitGTK 4.1, which most Linux desktops include.
+Install it once, then start the app again:
+  Ubuntu, Mint, Debian, Pop!_OS:  sudo apt install libwebkit2gtk-4.1-0
+  Fedora:                         sudo dnf install webkit2gtk4.1
+  Arch, Manjaro:                  sudo pacman -S webkit2gtk-4.1"
+  echo "$msg" >&2
+  if command -v zenity >/dev/null 2>&1; then zenity --error --title="Scrape Expectations" --text="$msg" 2>/dev/null
+  elif command -v kdialog >/dev/null 2>&1; then kdialog --title "Scrape Expectations" --error "$msg" 2>/dev/null
+  elif command -v notify-send >/dev/null 2>&1; then notify-send "Scrape Expectations" "$msg"
+  fi
+  exit 1
+fi
+exec "$here/usr/bin/ScrapeExpectations" "$@"

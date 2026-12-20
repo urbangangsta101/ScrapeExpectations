@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Scrape Expectations
+GenericName=Media Renamer
+Comment=Rename TV episodes, movies and music using online databases
+Exec=ScrapeExpectations
+Icon=scrape-expectations
+Terminal=false
+Categories=AudioVideo;Utility;
+Keywords=rename;tv;movies;music;tags;plex;subtitles;
+StartupWMClass=scrape-expectations

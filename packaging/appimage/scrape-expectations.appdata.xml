@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>scrape-expectations</id>
+  <name>Scrape Expectations</name>
+  <summary>Rename TV episodes, movies and music using online databases</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Renames TV episodes, movies and music using TVMaze, TheMovieDB, TheTVDB, IMDb,
+    AniList, Kitsu, MusicBrainz, Deezer and iTunes, edits music tags, finds subtitles on
+    OpenSubtitles and files everything into a Plex-style library. Every new name is shown
+    before anything is renamed.</p>
+  </description>
+  <launchable type="desktop-id">scrape-expectations.desktop</launchable>
+  <categories><category>AudioVideo</category><category>Utility</category></categories>
+  <releases><release version="@VERSION@"/></releases>
+</component>

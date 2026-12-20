@@ -1,0 +1,13 @@
+runtime-x86_64 is the AppImage type 2 runtime, compiled here from the AppImage project's
+own source (https://github.com/AppImage/type2-runtime, commit fedfad5, src/runtime/runtime.c)
+and statically linked against Ubuntu 24.04's libsquashfuse 0.5.0, libfuse 3.14, zstd, zlib,
+lz4, xz and lzo, so it needs no libraries on the user's system:
+
+  clang -I<squashfuse 0.5.0 headers incl. fuseprivate.h> -I/usr/include/fuse3 -std=gnu99 -Os \
+    -D_FILE_OFFSET_BITS=64 -DGIT_COMMIT=\"fedfad5\" -T data_sections.ld -ffunction-sections \
+    -fdata-sections -Wl,--gc-sections -static -Wall runtime.c \
+    -lsquashfuse -lsquashfuse_ll -lzstd -lz -llz4 -llzma -llzo2 -lfuse3 -o runtime
+  strip --strip-debug --strip-unneeded runtime
+  echo -ne 'AI\x02' | dd of=runtime bs=1 count=3 seek=8 conv=notrunc   # AppImage type 2 marker
+
+packaging/make-appimage.sh appends the app (a squashfs image made with mksquashfs) to it.

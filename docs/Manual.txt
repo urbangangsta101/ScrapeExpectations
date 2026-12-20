@@ -1,0 +1,516 @@
+SCRAPE EXPECTATIONS  v1.0
+===========================
+
+Renames TV episodes, movies and music using online databases, and edits music tags.
+Nothing is renamed until you check the preview and press Rename.
+
+STARTING IT (WINDOWS)
+---------------------
+Double-click ScrapeExpectations.exe. No install needed, and no browser is launched:
+the app opens in its own window using the WebView2 runtime that is built into
+Windows 10 and 11 (a Windows system component, not the Edge browser). Closing the
+window closes the app.
+
+The first time, Windows may show "Windows protected your PC" because the program
+isn't signed by a publisher. Click "More info", then "Run anyway".
+
+If the window doesn't appear: on a few older or stripped-down Windows installs the
+WebView2 runtime may be missing. The app falls back to opening in Edge/Chrome if so;
+to get the native window, install the free "Microsoft Edge WebView2 Runtime"
+(Evergreen Standalone Installer) from Microsoft's website once.
+
+STARTING IT (LINUX)
+-------------------
+The Linux version is an AppImage: one file that runs on most distributions, with nothing
+to install. Unzip the download, then make the file executable (right-click it >
+Properties > "Allow executing file as program", or: chmod +x ScrapeExpectations-*.AppImage)
+and double-click it. To have it in your applications menu with its icon, use
+Gear Lever or AppImageLauncher, which most distributions offer in their software store.
+AppImages use FUSE 3 (fusermount3), which current desktops include; if yours says FUSE
+is missing, install the "fuse3" package, or run the AppImage with
+--appimage-extract-and-run.
+It opens in a native window using WebKitGTK, the system web view most Linux desktops
+already have. If it says WebKitGTK is missing, install it once:
+  Ubuntu, Mint, Debian, Pop!_OS:  sudo apt install libwebkit2gtk-4.1-0
+  Fedora:                         sudo dnf install webkit2gtk4.1
+  Arch, Manjaro:                  sudo pacman -S webkit2gtk-4.1
+It needs a 2021-or-later distribution (glibc 2.34+: Ubuntu 22.04, Debian 12, Fedora 35
+or newer). Everything the app stores (settings, cache, logs, web view data) is kept in
+~/.config/ScrapeExpectations. Junk goes to your desktop's Trash, as Files and Dolphin
+do, and "Show in folder" opens your file manager. Light/dark follows your desktop
+setting. Note: Linux has no equivalent of Windows' per-user password encryption built
+in, so the OpenSubtitles password is stored encoded (not encrypted) in settings.json,
+which only your user account can read.
+
+IF LOOK-UPS FAIL
+----------------
+Settings > Test connections checks every source with the keys you've typed and says
+exactly what went wrong for each (bad key, blocked connection, and so on). The app
+uses Windows' proxy setting automatically. If sources fail with "blocked" or "no
+reply" messages, a firewall or antivirus may be stopping this new, unsigned program
+from going online: allow ScrapeExpectations.exe in it.
+
+FOLLOWS YOUR WINDOWS THEME
+--------------------------
+The window uses dark or light mode to match your Windows setting, and picks up your
+Windows accent colour for buttons and highlights.
+
+USING IT
+--------
+1. Pick TV Shows, Movies or Music at the top.
+2. Add folder / Add files, or paste a folder path into the box and press Enter.
+3. Choose where to look things up ("Look up on"), then press Look up.
+   If a name could match more than one show/movie/album, you'll be asked to pick.
+4. Check the New name column. You can edit any new name (and, for music, any tag) by hand.
+   Untick files you want to leave alone.
+5. Press Rename. "Undo last rename" puts the old names back (tag changes can't be undone).
+
+Subtitle and .nfo files with the same name as a video (e.g. "Old.en.srt") are renamed with it.
+
+REFRESH AND START-UP FOLDERS
+----------------------------
+"Refresh" looks in the same folders again: new files are added, files that have gone
+(renamed or deleted elsewhere) are dropped, and everything already listed keeps its
+looked-up name. Files you removed from the list with x stay out. After "Clear list",
+Refresh starts again from the tab's start-up folder.
+Settings > Start-up folders: give each tab (TV Shows, Movies, Music) a folder, and it's
+scanned automatically when the app opens. If the TV tab has nothing, the app opens on a
+tab that does.
+
+FIX MATCH (wrong result?)
+-------------------------
+Hover a row and click "Fix match" in the Status column to pick a different result for
+just that file. For music it searches at the track level, so two songs with the same
+name by different artists come back as separate choices (title, artist and album shown).
+Choosing one updates that file's new name and tags without touching the others.
+
+NAMING
+------
+TV:     Show - 1x03 - Episode Title
+        Several episodes in one file: Show - 1x01 & 1x02 - Title (1) & Title (2)
+Movies: Movie Title (1981), "Title: Subtitle" becomes "Title - Subtitle"
+Music:  01 - Track Name   (multi-disc albums: 1-01 - Track Name)
+"Move The to the end" (on by default) gives "Evil Dead, The (1981)".
+All of these can be changed in Settings.
+
+LOOK-UP SOURCES
+---------------
+TV:     TVMaze, Apple iTunes (both no key), TheMovieDB, TheTVDB, IMDb (via OMDb),
+        AniList and Kitsu (anime, no key)
+Movies: Apple iTunes (no key, the default), TheMovieDB, TheTVDB, IMDb (via OMDb),
+        AniList and Kitsu (anime films, no key)
+Music:  Apple iTunes (first by default), MusicBrainz, Deezer (all no key)
+AniList and Kitsu start switched off in the preferred order (Settings), so they aren't
+tried for ordinary shows; switch them on, or pick one in "Look up on" for an anime
+folder. Both number a series from episode 1, so "Show - 05.mkv" and "Show S01E05.mkv"
+both match. Kitsu has episode titles for most series; AniList's come from its streaming
+listings, so some series only get "Show - 1x05" without a title (try Kitsu then). AniList is limited to 30 look-ups a minute at the moment, so it's a little slow
+on big batches. Deezer has track and disc numbers, release years and genres for most
+albums, and sits between MusicBrainz and iTunes in the order.
+So TV, Movies and Music all work out of the box. The others add coverage once you enter
+a free key in Settings. iTunes covers what Apple sells in its store, so older or niche
+titles may be missing there; Apple also limits look-ups to about 20 a minute, so iTunes
+is a little slower on big batches.
+
+About Plex: Plex has no public movie database for other programs to search; Plex itself
+matches your files against TheMovieDB, TheTVDB and IMDb, which this app already uses.
+The default names ("Movie (Year)", "Season 01" folders) are ones Plex recognises.
+
+LOOK-UP ORDER (Settings > Look-up order)
+----------------------------------------
+Each tab has its own list of sources, from most to least preferred. With "Preferred
+order" chosen next to Look up, the first source is tried; if a show, movie, episode or
+track isn't found (or the source doesn't respond), the next one is tried, and so on.
+Drag or use the arrows to reorder, untick a source to skip it. Sources that need a key
+are skipped until you add one. You can still pick a single source from the drop-down.
+When choosing between matches, "Try <next source> instead" moves down the list, and
+Fix match does the same.
+
+EPISODE ORDER (aired, DVD and others)
+-------------------------------------
+Some shows are numbered differently on DVD than when first aired (Firefly, Futurama,
+Star Wars: The Clone Wars...), and streaming services sometimes use their own order.
+1. Press Look up as usual. The files are matched by the numbers in their names, read as
+   aired order.
+2. Press "Episode order" at the top (TV Shows tab). For each show it lists the orders
+   its source has, then lets you choose:
+     Files are numbered in: the order your files' numbers follow (e.g. DVD order)
+     Name them in:          the order the new names should use (e.g. Aired order)
+     Use titles in file names: when a file name contains the episode's title, that
+                               decides the episode, whatever the numbers say
+3. The list updates at once. Each changed file shows where it was and where it goes
+   ("DVD order 1x01 -> Aired order 1x11"). "Keep these names" accepts them, then press
+   Rename; "Cancel" puts the names back as they were.
+Episodes are matched between orders by the database's own episode IDs (or the title when
+needed), so the right title always goes with the right number. An episode that has no
+place in the chosen order (some specials) is flagged rather than guessed.
+Orders available: TVMaze (DVD and other alternate lists, no key), TheTVDB (DVD,
+absolute, alternate, regional) and TheMovieDB (episode groups such as DVD or story-arc
+order). If the source you used lists only aired order, use Fix match to look the show
+up on another source.
+
+WHEN THE FILE NAME ISN'T ENOUGH: THE FILE'S OWN TAGS
+---------------------------------------------------
+Stop ends a look-up straight away: the request in progress is dropped rather than
+waited for. Files already found keep their results; the rest are left as they were.
+Single songs are looked up a few at a time, and the progress line counts them
+("Looking for single songs on Apple iTunes... 8 of 200"); iTunes allows one request
+every 3 seconds and MusicBrainz one a second, so big folders of loose songs take a while.
+
+Music: each folder is looked up album by album, using the Album and Artist tags (a
+folder can hold several albums). Two or more songs from the same album make an album.
+A song that's alone from its album (the rest of the album isn't in the folder, or its
+tags name a single) is treated as a single: it's looked up by artist and song title
+(from its tags, then from an "Artist - Title" file name) and named after its single
+release when the source has one. Only if that finds nothing is the album in its tags
+searched for it. A lone song in a folder that does hold an album by the same artist (or
+the only album there) is offered to that album first, and joins it only if the album
+lists its title; so a single's file sitting with the rest of its album goes in the album,
+not separately. Songs whose album can't be found, or that aren't on it, are also looked
+up one by one. They're marked "Found as a single song" so you can check.
+Write tags (Music, on by default): Look up finds the match, then Rename replaces each
+song's tags in full with what was found: title, artist, album artist, album, track
+number and total ("4/14"), disc number and total, year and genre. Every other field is
+blanked: comments (always, in ID3v2, ID3v1 and APE tags), web addresses, encoded-by,
+publisher, lyrics, ratings and the rest. Loudness levels (ReplayGain) and gapless
+playback details are kept, as they describe the audio itself. Songs are rewritten even
+when their title and artist were already right, so the junk still goes. The sound
+itself is never touched.
+Settings > Naming, for music:
+  Clear tags from music files when renaming   makes this the default on every rename;
+                                              without Write tags the tags are cleared
+                                              and left empty
+  Remove embedded artwork from music files    cover art stored inside MP3, FLAC, Ogg
+                                              and M4A files goes too (cover.jpg files
+                                              beside them aren't touched)
+The Clear metadata button clears the ticked files' tags at any time.
+
+How a song is recognised: featured artists are set aside ("3Oh3 Feat Katy Perry" is
+3Oh3; "(feat. Katy Perry)" in a title doesn't count). Artists are compared by their
+letters and digits, without a leading "The": "3Oh3" is "3OH!3", "C90'S" is "The C90s",
+and "Warren G and Nate Dogg" is Warren G. Titles allow a slip or two ("Regulaters" is
+"Regulate", "Heaven Is Halfpipe" is "Heaven Is a Halfpipe", "Will2K" is "Will 2K"), and
+a subtitle in brackets like "(If I Die)" is ignored. A remix, live take or other version
+is compared on its own: "(Flight Facilites Remix)" finds the Flight Facilities remix,
+never the original song, as long as the remix is listed. If a file's version isn't
+listed anywhere ("My Immortal (Guitar Version)"), it's named as the song itself and the
+Status column says so. "Original Mix", "Remastered" and years don't count.
+
+Possible duplicates, on every tab: after a look-up (and when you type a new name), files
+that are the same thing are marked in violet: the row, "Duplicate of ..." under its
+name, and a tag with a violet edge on the far right.
+  Music    the same song by the same artist, whatever each file would be named (a remix
+           or live take is a different song)
+  Movies   the same new name: the same film and year, and edition ("(Unrated)" is
+           another edition, "Part 1" and "Part 2" are halves of one film)
+  TV       the same new name: the same show, season and episode(s)
+The largest copy is kept ("Has duplicate"). Move duplicates puts the other copies into a
+"Duplicates" folder in the folder you scanned, keeping their names (a video takes its
+own subtitles along), so they never clash in your library; Undo last rename puts them
+back. Rename warns if duplicates are still on the list. When the first search
+finds nothing, it's tried without featured artists, with typos fixed, with letters and
+numbers spaced ("Will 2K"), without the remix part, by title alone and finally every
+song by the artist; each result is still checked against the song and artist.
+
+Web addresses in tags ("www.site.com", "[site.co.uk]", "http://...") are ignored when
+searching; the tag's other words are still used. A web address in any tag (title,
+artist, album, album artist or genre) means a download site has been at the tags, so
+the file name is checked first: "Slipknot - Devil In I.mp3" is searched as Slipknot's
+"Devil In I" whatever the tags say, and an artist tag that was only a web address is
+filled in from the file name. A search with an artist always goes before one with only
+a song title, which could match anyone's song of that name. MP3 tags are read in every common
+form: ID3v2.2/2.3/2.4 (any text encoding), ID3v1 and APE.
+Episode numbers are read in all the usual forms: S01E05, S1E5, S01EP05, 1x05 and 1x5,
+"Season 1 Episode 5" and "Series 1 Episode 5", 105 and air dates.
+
+Movies: a source returning a single film isn't taken as the match unless its title is the
+one asked for (or a letter or two off). A title written "Name: Title" also matches on
+either part ("Pink Floyd: The Wall" for "thewall 1982"), but only when no title matches
+whole. The video's own title tag is read for every movie: when it has the same year as
+the file name but a different title, it's taken to be the real title of a badly renamed
+file and searched first ("Untitled Movie 1966.mkv" holding "Grand.Prix.1966.1080p...").
+
+TV miniseries in one file: a whole miniseries saved as one video and named like a film
+("Stephen-King's-IT-1990-1080p.mp4", both parts of the 1990 series) lands on the Movies
+tab. When no film is found and the name has a year, your TV sources are checked for a
+show of that title from that year with one short season (12 episodes at most). If one
+is listed, the file moves to the TV Shows tab, matched there as all the parts its
+length covers ("Stephen King's It - 1x01 & 1x02 - Part 1 & Part 2"), and goes into your
+TV library like any episode. Its subtitles go with it ("IT 1990 english subs.srt"
+becomes "... .en.srt"). Without a year, a film is never taken for a series.
+
+Names written with hyphens for spaces ("Stephen-King's-IT-1990-1080p") are read as
+words; a single hyphen ("Spider-Man") is kept. Spaces typed twice by mistake don't
+count anywhere ("Artist  - Song"), and "Artist -Song" or "Artist- Song" is read as
+Artist and Song too. In subtitle names, a language written out ("english", "eng") wins
+over a two-letter code that's really a word of the title ("IT").
+
+Movies: when the file name has no year, the video's own title tag is used too (MP4s and
+most MKVs have one, often the release name with title and year). A disc or part number
+at its end ("BATTLE ROYALE DISC 1", "... CD2", "... D1") is left out. The tag is searched
+first when it has a year, or when it's the file name written properly ("BATTLE ROYALE"
+for "battleroyal.1080p.x264.mkv"); otherwise the file name goes first. If the first
+search doesn't give a sure match, the other is searched too: a sure match there is
+taken, or both lists are offered to choose from.
+TV: a file with no episode number in its name but show, season and episode tags (as
+iTunes-style MP4s have) is matched from those.
+
+TV SHOWS AND MOVIES TABS
+------------------------
+When both tabs scan the same folder, each keeps to its own: the Movies tab leaves out
+files with an episode number (S01E02, 1x02 or an air date), and the TV tab leaves out
+files named like a film, "Title (Year)", with no episode number. Anything that looks
+like neither is listed so nothing goes missing; the status line says how many were left
+out. A file renamed or moved in one tab also leaves the other tab's list.
+
+WORDS RUN TOGETHER
+------------------
+File names like "evildeadburn.2026.mkv", "evildeadburn2006.mkv", "battleroyal.mkv" or
+"southpark1x01.mkv" are handled: a year or episode number run onto the name is split
+off, and if the name as written finds nothing that matches, it's split into the likeliest English words ("evil
+dead burn") and searched again. Names that are already found as written are left alone
+("southpark" finds South Park). If a search with the year from the file name finds
+nothing, it's tried again without it, in case the year is wrong. Word frequencies: Peter Norvig's list from the Google Web
+Trillion Word Corpus, as packaged by the wordsegment project (Apache 2.0).
+
+Small spelling slips are caught too, mostly a missing, extra, swapped or wrong letter:
+"battleroyal.1080p.x264.mkv" finds Battle Royale and "the godfathr" finds The Godfather. When a search
+returns a title one letter off (two letters for titles of 9+ letters), with the year
+within one if the file has one, and it's the only such title, it's picked as the match.
+If nothing that comes back is within a letter or two of the name, a few likely fixes are
+searched for: an uncommon word swapped for a much more common one, a word with a letter
+added ("battle royal" -> "battle royale"), then the main words on their own ("battle").
+Their results count only if one is within a letter or two of the whole name. When
+several equally close results share one title (a film listed twice), the source's top
+one is taken, or the one matching the year in the file name. Short titles (under 6 letters)
+must match exactly, so "Cats" never becomes "Cars". "Ask me for every file" still asks.
+
+SPECIALS (TV) AND EXTRAS (MOVIES)
+---------------------------------
+TV specials are season 0 (S00E01...). They're named "Show - 0x01 - Title" and go in a
+"Specials" folder beside the Season XX folders, both when a folder is renamed (an "S00"
+folder becomes "Specials") and when moving into your library. Plex, Jellyfin and Emby
+all read "Specials".
+Movie extras (featurettes, behind the scenes, deleted scenes, interviews, trailers,
+making-of, gag reels...) found beside a movie aren't looked up as films. A video counts
+as an extra when its name says so, or when it runs under 40% of the main film (two cuts
+of a film, or the halves of a two-part film, are both long so they stay films). When
+the movie is renamed, its extras move into an "Other" folder inside its folder (Plex's
+folder for extras of any kind; it ignores one named "Extras"), and the folder is still
+renamed. An "Extras" folder made by an earlier version has its files moved into "Other"
+too, and is removed once empty. Videos already in Plex's other extras folders
+(Featurettes, Behind The Scenes, Deleted Scenes, Interviews, Scenes, Shorts, Trailers)
+stay where they are. The status line says how many were set aside.
+
+MISSING EPISODES AND TRACKS
+---------------------------
+After Look up, each folder's heading says whether its season(s) or album are complete:
+"South Park - Season 01: Missing 2 of 10 (1x04, 1x07)" in orange (a long list ends
+"... and 9 more"), or "South Park - Season 01: Complete (10 episodes)" in green; for
+music "Pink Floyd - The Wall (1979): Missing 2 of 26 tracks (05 The Thin Ice, 12 Mother)",
+or "Pink Floyd - The Wall (1979): Complete (26 tracks)". A file holding two episodes counts for both, episodes
+not shown yet aren't counted, and specials are left out (there are often dozens). Each
+note names the show, so a folder holding several shows is clear.
+
+MOVIE EDITIONS
+--------------
+Cuts named in the file or folder name are added to the new name: Unrated, Extended,
+Director's Cut, Theatrical, Final Cut, Special Edition, Ultimate Edition, Uncut, Redux,
+IMAX, Remastered and others, e.g. "Alien (1979) (Director's Cut)". Settings > Movie
+editions can use Plex's own style instead, "Alien (1979) {edition-Director's Cut}",
+which Plex shows as versions of one film. Every cut goes in the same "Alien (1979)"
+folder.
+When two files of one film don't name their cut, running time decides: the one nearest
+the film's listed (theatrical) running time is named "Theatrical" and a longer one
+"Extended"; both are flagged for you to check. A single copy that runs well over the
+listed time is flagged as probably an extended or unrated cut, so you can add it.
+Titles that contain such words ("Uncut Gems", "The Extended Family") are left alone.
+
+CONFIRMATION BOXES
+------------------
+The Rename, Clear metadata and Undo boxes have "Don't ask me again". Settings >
+Confirmation boxes lists the ones switched off and "Show them again" brings them back.
+
+MULTI-PART EPISODES
+-------------------
+Some stories run over several episodes titled like "Exodus (1)", "Exodus (2)"... and are
+sometimes joined into one long file. When a file matches part 1 and the other parts
+don't have files of their own, the app checks the file's length. If it matches the parts
+combined, the file is named "Show - 1x23 & 1x24 & 1x25 - Exodus (1) & Exodus (2) &
+Exodus (3)". The length of your other episodes of the show is used when there are some
+(most reliable); otherwise the runtimes the source lists. A file that's clearly too long
+for one episode but doesn't match is flagged for you to check rather than guessed.
+The same check runs whenever episodes are missing from a run: if 1x05 has a file but
+1x06 doesn't, 1x05's length is checked to see whether it also holds 1x06 (up to three
+missing episodes, in the same season), whatever the episodes are called.
+Lengths are read from MP4, MOV, M4V, MKV, WebM and AVI files.
+
+CLEAR METADATA
+--------------
+Many downloaded videos carry odd titles inside the file ("Movie.2019.1080p-GROUP"), which
+players such as Plex, VLC or Windows often show instead of the file name. The list shows
+such a title under the file name. "Clear metadata" removes titles, comments, tags and
+track names from the ticked files, optionally keeping cover art:
+  Video: MP4, M4V, MOV, MKV, WebM, AVI.   Music: MP3, FLAC, M4A, OGG, Opus.
+The picture and sound are never changed (MKV and AVI are edited in place by blanking the
+metadata; subtitle fonts attached to MKV files are kept). It can't be undone.
+Settings can also clear video metadata automatically whenever a video is renamed.
+
+SUBTITLES IN A MOVIE'S FOLDER (Settings, on by default)
+-------------------------------------------------------
+When a folder holds just one movie, every subtitle file in it is renamed to match the
+movie, keeping what the old name said about language and type:
+  evil.dead.english.srt          -> Evil Dead, The (1981).en.srt
+  johnny.english.fr.srt          -> Johnny English (2003).fr.srt   ("english" is the title)
+  2_English.SDH.srt              -> ....en.sdh.srt
+  eng.forced.srt                 -> ....en.forced.srt
+Languages become the short codes Plex reads (en, fr, de, es, pt-BR...); "forced", "SDH",
+"HI" (hearing impaired) and "CC" are kept. If two subtitles would end up with the same
+name, the one clearly named after the movie wins and the other is left alone.
+Subtitles in a "Subs", "Sub", "Subtitles" or "SRT" folder inside the movie's folder are
+included, and are moved out beside the movie as they're renamed.
+Names don't have to match the video's: words run together, CamelCase and "13"/"Apollo"
+style joins are split apart, so "Apollo13_EnglishSubs.srt" pairs with
+"apollo-13-1080p-x264.mp4" and becomes "Apollo 13 (1995).en.srt".
+When a folder holds several movies, each subtitle goes to the movie whose title (or old
+file name) it matches best. A subtitle that matches two movies equally is left alone
+with a note, and one that better matches a video you didn't select is not touched.
+
+SUBTITLES FROM OPENSUBTITLES (Settings > Subtitles from OpenSubtitles)
+---------------------------------------------------------------------
+Add a free API key from opensubtitles.com (sign in, then "API consumers"). A user name
+and password are optional: without them you get a few downloads a day, with them more.
+The password is encrypted for your Windows account and never shown again.
+After Look up, each matched movie and episode is checked. The list shows how many
+subtitles fit the file and in which languages, and flags in orange when a
+"foreign parts only" subtitle exists: those cover just the bits in another language
+(signs, a scene in Russian) and may be needed even if you normally watch without
+subtitles. Click "Choose..." (or "Subtitles" when hovering a row) to see them grouped by
+language. Two searches are combined: one by the file's fingerprint (subtitles made for
+this exact release) and one for the film or episode itself. That second search uses the
+film's or show's database ID from your look-up (TheMovieDB or IMDb, which TVMaze and
+TheTVDB shows are linked to), so it's exact. Only when there's no ID (e.g. found on
+iTunes) does it search by title, and then every result is checked: same title, same
+year (give or take one), and for TV the same show, season and episode. Resolution and
+release names are ignored. A subtitle fits when it was made for this exact file or for
+the same frame rate; others (different frame rate, or split over 2 CDs) are hidden unless you tick the
+box. Machine-translated, AI-translated and hearing-impaired subtitles are labelled.
+"Languages to search" lists every language OpenSubtitles offers, all ticked to start
+with; untick the ones you never want (there's a find box and Tick all / Untick all,
+which act on the languages currently shown).
+Nothing downloads until you pick. Downloads are saved next to the video as
+"Name.en.srt", "Name.en.forced.srt" (foreign parts) or "Name.fr.sdh.srt" (hearing
+impaired), are never overwritten, and are renamed with the video. Each one is checked
+against the video's length and you're warned if it looks made for a different cut.
+
+DELETE JUNK (Settings > After renaming > Delete junk; off by default)
+---------------------------------------------------------------------
+Tick TV Shows, Movies and/or Music to clear junk from the folders of the files you
+rename. The list is editable; by default it covers images, web shortcuts (.url .lnk),
+programs (.exe .bat .msi...), .nfo/.txt/.sfv/.nzb/.torrent files, Windows thumbnail
+caches (Thumbs.db, ehthumbs.db, desktop.ini) and macOS leftovers (.DS_Store, "._" files,
+Icon, and __MACOSX, .Spotlight-V100, .Trashes, .fseventsd folders). Patterns ending in
+"/" are folders; other sub-folders are never touched, and videos, music and subtitles
+are never removed whatever the list says. Remove *.jpg and *.png from the list if you
+keep artwork (poster.jpg, cover.jpg). The confirm box lists everything first, and files
+go to the Recycle Bin (Undo last rename doesn't bring them back; the Recycle Bin does).
+Junk is cleared before anything moves to your library, and junk alone no longer stops
+a movie's folder being renamed.
+
+AFTER RENAMING: MOVE OR COPY INTO YOUR LIBRARY (Settings > After renaming)
+-------------------------------------------------------------------------
+For TV Shows, Movies and Music separately, choose to leave files where they are, move
+them into a library folder, or copy them there. If the library folder has gone (deleted
+since you chose it), it's made again for TV Shows, Movies and Music alike, along with
+any missing folders above it, and the status line says so; Undo removes it again if it's
+empty. Paths pasted into Settings are tidied: spaces and the quote marks Explorer's
+"Copy as path" adds are taken off. On Linux, if the drive it's on isn't mounted (the
+nearest folder left is /media, /mnt and so on), it isn't made, so files never land on
+the system disk by mistake: plug the drive in and try again.
+Files are placed the way Plex expects:
+  TV:     <TV folder>\South Park (1997)\Season 01\South Park - 1x01 - ....mkv
+  Movies: <Movies folder>\The Matrix (1999)\The Matrix (1999).mkv
+  Music:  <Music folder>\Pink Floyd\The Wall (1979)\01 - In the Flesh.flac
+          or <Music folder>\Pink Floyd - The Wall\01 - In the Flesh.flac
+For music, choose the album folders in the Music row: "Artist - Album" or
+"Artist \ Album", and tick "Add the release year" for "... The Wall (1979)". A live
+example shows the result. The same choice names album folders renamed in place. The artist is the
+album artist when the files have one, and compilations by several artists go under
+"Various Artists". "Disc 1, Disc 2 folders" splits albums whose tracks carry more than one
+disc number (albums already in CD1/CD2 folders keep them). Cover art, cue sheets, rip logs
+and playlists move with the album.
+Moved files are taken off the list, since they're no longer in the folder you scanned
+(Refresh won't bring them back); Undo puts them back in place and back on the list.
+Copied files stay listed, as the originals are still there.
+A folder holding just that season (or that movie) is moved as a whole, so subtitles,
+artwork and extras go with it. Otherwise each file and its subtitles go into the right
+folder, which also merges new episodes into a season already in the library. Nothing in
+the library is ever overwritten; a clash is reported and that file stays where it was.
+Moving to another drive copies, checks the copy, then removes the original; progress is
+shown and Stop halts it without leaving half-copied files. The Rename button becomes
+"Rename & move" (or "& copy"), and it works even when the names are already right.
+Undo last rename reverses the move too (bringing files back across drives), or removes
+the copies it made.
+
+Put singles in a Singles folder (Music, off by default): songs found as singles go loose
+into one "Singles" folder in the music library, with no artist or album folders:
+Singles\Radiohead - Creep.mp3, Singles\Slipknot - Devil In I.mp3. Only real singles go
+there: a song that's the only one from its album in its folder. Two or more songs from
+the same album in a folder are kept together as that album, even if each was looked up
+on its own. A lone song sitting in an album's folder is checked against that album
+first: if the album lists it, it goes with the album, even if its tags name a single;
+only a song that isn't on that album goes to Singles. A folder holding only singles
+isn't renamed for an album first.
+Two more boxes, for the songs going into Singles only:
+  No track numbers         "01 - Creep.mp3" becomes "Creep.mp3" (your naming pattern,
+                           without the track or disc number)
+  Name as Artist - Song    "Radiohead - Creep.mp3", whatever your naming pattern
+Album tracks keep their usual names with track numbers.
+
+Remove folders left empty after moving (on by default): once the files have moved into
+your library, any folder they leave empty in the folder you scanned is removed, and then
+its parent if that is now empty too, e.g. "Downloads\tvshow" goes once its Star Trek
+episodes are in "TV Shows\Star Trek (1966)". The folder you scanned itself always stays,
+as do folders holding anything else. A folder holding only Thumbs.db, desktop.ini or
+.DS_Store counts as empty (those go to the Recycle Bin). Undo puts the folders back.
+
+FOLDER RENAMING (Settings, all on by default)
+---------------------------------------------
+Season folders: a folder like "S01" or "Season 1" holding season 1 episodes becomes
+"Season 01". A season pack like "Show.S01.1080p.BluRay" is renamed only when it already
+sits inside the show's own folder, so the show's name is never lost. A folder holding
+episodes from more than one season is left alone.
+Album folders: a folder whose tracks are all from the same album (by their tags) is
+renamed as chosen under After renaming > Music ("Pink Floyd - The Wall", or "The Wall"
+when albums go inside artist folders; with "(1979)" if the year is ticked).
+Cover art, cue sheets, logs and CD1/CD2 folders are fine inside it; other tracks, videos
+or folders leave it unchanged (the confirm box says why).
+
+Movie folders: a folder holding one movie (CD1/CD2 parts count as one) is renamed to the
+movie's name, e.g. "The.Matrix.1999.1080p.BluRay" -> "The Matrix (1999)". It's left
+alone if it holds anything else besides subtitles, artwork, .nfo/.txt files, samples or
+extras folders, so a folder like Downloads is never renamed.
+
+The confirm box lists every folder that will change, and Undo last rename puts folders
+back too.
+
+HOW IT'S PUT TOGETHER (and the Linux port)
+------------------------------------------
+The app is a small local web server plus the HTML/CSS/JS interface, shown in a native
+window via the system webview. Only that thin window layer is platform-specific
+(WebView2 on Windows; WebKitGTK on Linux, WKWebView on macOS later), so the whole
+interface and all the logic are already cross-platform and a Linux build reuses them.
+
+BUILDING FROM SOURCE
+--------------------
+Needs Go 1.22 or newer. The WebView2 binding and its dependencies are vendored under
+third_party/ (wired up with replace directives in go.mod), so the build needs no
+network and no C compiler:
+  (optional: regenerate the icon + version info; the icon is assets/icon.png, scaled
+   to every size with Pillow)  python3 make_syso.py rsrc_windows_amd64.syso
+  GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o ScrapeExpectations.exe .
+Linux (on Linux, with the WebKitGTK and GTK development files, e.g. Ubuntu's
+libwebkit2gtk-4.1-dev and libgtk-3-dev, and a C++ compiler):
+  CGO_ENABLED=1 go build -trimpath -ldflags "-s -w" -o ScrapeExpectations .
+  packaging/make-appimage.sh ScrapeExpectations <version> <output folder>
+  (needs mksquashfs from squashfs-tools; see packaging/appimage/RUNTIME.txt)

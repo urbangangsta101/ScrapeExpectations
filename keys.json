@@ -1,0 +1,7 @@
+{
+  "_comment": "Optional. Put your OWN free API keys here before building to give the app to other people without them needing keys of their own. Register at themoviedb.org, thetvdb.com and omdbapi.com. Leave a value empty to make the app ask the user for that key instead. Never paste keys that belong to another program or person. TVMaze and MusicBrainz need no key.",
+  "tmdb": "",
+  "tvdb": "",
+  "tvdbPin": "",
+  "omdb": ""
+}

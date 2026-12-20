@@ -1,0 +1,11 @@
+# build output
+/ScrapeExpectations
+/ScrapeExpectations.exe
+/mediarenamer
+/mediarenamer.exe
+/linux/
+/out/
+/cmd/
+*.AppImage
+*.zip
+packaging/appimage/AppDir/

@@ -1,0 +1,26 @@
+package naming
+
+import "testing"
+
+func TestSegment(t *testing.T) {
+	cases := map[string]string{
+		"evildeadburn":           "evil dead burn",
+		"battleroyal":            "battle royal",
+		"battleroyale":           "battle royale",
+		"theshawshankredemption": "the shawshank redemption",
+		"southpark":              "south park",
+		"breakingbad":            "breaking bad",
+		"thewalkingdead":         "the walking dead",
+		"gameofthrones":          "game of thrones",
+		"Evil Dead Burn":         "Evil Dead Burn",
+		"Inception":              "Inception",
+		"Avatar":                 "Avatar",
+		"strangerthings 2016":    "stranger things 2016",
+		"Up":                     "Up",
+	}
+	for in, want := range cases {
+		if got := Segment(in); got != want {
+			t.Errorf("Segment(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
