@@ -119,6 +119,9 @@ packaging/make-appimage.sh ScrapeExpectations <version> <output folder>
 go test ./...
 ```
 
+See [docs/Development.md](docs/Development.md) for how the code is organised, the tests and the
+release steps.
+
 The Windows icon and version details are in `rsrc_windows_amd64.syso`. To regenerate it
 after changing `assets/icon.png` or the version in `main.go`, run
 `python3 make_syso.py rsrc_windows_amd64.syso` (needs Pillow).
