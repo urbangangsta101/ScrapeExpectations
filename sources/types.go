@@ -104,7 +104,7 @@ func Normalize(s string) string {
 	return strings.Join(strings.Fields(b.String()), " ")
 }
 
-// Squash drops spaces, so "southpark" and "South Park" compare equal.
+// Squash drops spaces, so "familyguy" and "Family Guy" compare equal.
 func Squash(s string) string { return strings.ReplaceAll(Normalize(s), " ", "") }
 
 // AnySquashMatch reports whether a hit's title is the query, ignoring spaces and a leading "The".
@@ -148,7 +148,7 @@ func BestHit(hits []Hit, query string, year int) int {
 					}
 				}
 			} else {
-				// one part of "Name: Title" ("Pink Floyd: The Wall" is "The Wall"), only
+				// one part of "Name: Title" ("Star Wars: The Empire Strikes Back" is "The Empire Strikes Back"), only
 				// when no whole title matches
 				for _, part := range titleParts(h.Name)[1:] {
 					same = same || sameAs(part)
@@ -199,7 +199,7 @@ func titleParts(name string) []string {
 	return parts
 }
 
-// nearHit accepts a title a letter or two off ("battleroyal" -> "Battle Royale",
+// nearHit accepts a title a letter or two off ("casinoroyal" -> "Casino Royale",
 // "godfathr" -> "The Godfather") when exactly one result is that close.
 func nearHit(hits []Hit, q string, year int) int {
 	sq := Squash(strings.TrimPrefix(q, "the "))

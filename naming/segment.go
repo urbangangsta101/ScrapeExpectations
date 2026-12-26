@@ -13,7 +13,7 @@ import (
 	"unicode"
 )
 
-// Splitting joined-up words ("evildeadburn" -> "evil dead burn") using how common English
+// Splitting joined-up words ("savingprivateryan" -> "saving private ryan") using how common English
 // words are. Word counts: the 120,000 most frequent words of Peter Norvig's word list
 // (from the Google Web Trillion Word Corpus), as packaged by the wordsegment project.
 
@@ -71,7 +71,7 @@ func wordScore(w string) float64 {
 }
 
 // splitWord finds the likeliest way to write s as words. With atLeastTwo, s itself isn't
-// an answer (used when a joined-up name is a known "word" on the web, like "southpark").
+// an answer (used when a joined-up name is a known "word" on the web, like "familyguy").
 func splitWord(s string, atLeastTwo bool) []string {
 	n := len(s)
 	best := make([]float64, n+1)
@@ -95,8 +95,8 @@ func splitWord(s string, atLeastTwo bool) []string {
 	return out
 }
 
-// Segment splits joined-up words in a title: "evildeadburn" -> "evil dead burn",
-// "battleroyal 2000" -> "battle royal 2000". Words that are already separate and short
+// Segment splits joined-up words in a title: "savingprivateryan" -> "saving private ryan",
+// "casinoroyal 2000" -> "casino royal 2000". Words that are already separate and short
 // ones are left alone. It returns the text unchanged when nothing needs splitting.
 func Segment(title string) string {
 	wordsOnce.Do(loadWords)
@@ -105,7 +105,7 @@ func Segment(title string) string {
 	}
 	fields := strings.Fields(title)
 	longest := -1
-	// letters and digits run together ("evildeadburn2006") are split first
+	// letters and digits run together ("savingprivateryan1998") are split first
 	var split []string
 	for _, f := range fields {
 		split = append(split, letterRuns(f)...)
@@ -125,7 +125,7 @@ func Segment(title string) string {
 			changed = true
 		}
 	}
-	if !changed && longest >= 0 { // e.g. "southpark", which the web writes as one word
+	if !changed && longest >= 0 { // e.g. "familyguy", which the web writes as one word
 		if parts := splitWord(strings.ToLower(fields[longest]), true); len(parts) > 1 && allCommon(parts) {
 			fields[longest] = strings.Join(parts, " ")
 			changed = true
@@ -146,7 +146,7 @@ func isLetters(s string) bool {
 	return true
 }
 
-// allCommon: every part a common word of three letters or more ("south park", not "in cep tion").
+// allCommon: every part a common word of three letters or more ("family guy", not "in cep tion").
 func allCommon(ws []string) bool {
 	for _, w := range ws {
 		if p, ok := wordLog[w]; !ok || len(w) < 3 || p < commonLog {
@@ -156,7 +156,7 @@ func allCommon(ws []string) bool {
 	return true
 }
 
-// letterRuns splits "evildeadburn2006" into "evildeadburn" and "2006"; other words are kept whole.
+// letterRuns splits "savingprivateryan1998" into "savingprivateryan" and "1998"; other words are kept whole.
 func letterRuns(f string) []string {
 	var out []string
 	start := 0
@@ -214,7 +214,7 @@ func Correct(text string) string {
 var knownLog = math.Inf(-1) // the 150,000 most common words count as real words
 
 // Variants gives up to max other ways to read a title when a search finds nothing close,
-// each with one word a letter out: first a letter added ("battle royal" -> "battle
+// each with one word a letter out: first a letter added ("casino royal" -> "battle
 // royale"), as a missing letter is the commonest slip, then any other one-letter change.
 // Only real words are used, commonest first.
 func Variants(text string, max int) []string {

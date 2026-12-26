@@ -39,7 +39,7 @@ func TestSeasonFolders(t *testing.T) {
 	mk(t, root,
 		"Breaking Bad/S01/Breaking.Bad.S01E01.mkv", "Breaking Bad/S01/Breaking.Bad.S01E02.mkv", "Breaking Bad/S01/Breaking.Bad.S01E01.en.srt",
 		"Lost/Season 1/Lost.S01E01.mkv", "Lost/Season 1/Lost.S02E01.mkv", // a stray season 2 episode
-		"Firefly/Firefly.S01E01.mkv",                             // no season folder at all
+		"Dexter/Dexter.S01E01.mkv",                               // no season folder at all
 		"The Wire/The.Wire.S02.1080p.BluRay/The.Wire.S02E01.mkv", // season pack inside the show folder
 		"The.Shield.S03.720p/The.Shield.S03E01.mkv",              // season pack loose in TV/: keep its name
 	)
@@ -48,7 +48,7 @@ func TestSeasonFolders(t *testing.T) {
 		{ID: ids["Breaking.Bad.S01E01.mkv"], NewName: "Breaking Bad - 1x01 - Pilot", Season: 1, Show: "Breaking Bad"},
 		{ID: ids["Breaking.Bad.S01E02.mkv"], NewName: "Breaking Bad - 1x02 - Cat's in the Bag", Season: 1, Show: "Breaking Bad"},
 		{ID: ids["Lost.S01E01.mkv"], NewName: "Lost - 1x01 - Pilot (1)", Season: 1, Show: "Lost"},
-		{ID: ids["Firefly.S01E01.mkv"], NewName: "Firefly - 1x01 - Serenity", Season: 1, Show: "Firefly"},
+		{ID: ids["Dexter.S01E01.mkv"], NewName: "Dexter - 1x01 - Dexter", Season: 1, Show: "Dexter"},
 		{ID: ids["The.Wire.S02E01.mkv"], NewName: "Wire, The - 2x01 - Ebb Tide", Season: 2, Show: "The Wire"},
 		{ID: ids["The.Shield.S03E01.mkv"], NewName: "Shield, The - 3x01 - Playing Tight", Season: 3, Show: "The Shield"},
 	}
@@ -67,7 +67,7 @@ func TestSeasonFolders(t *testing.T) {
 		"Breaking Bad/Season 01/Breaking Bad - 1x01 - Pilot.en.srt",
 		"Breaking Bad/Season 01/Breaking Bad - 1x02 - Cat's in the Bag.mkv",
 		"Lost/Season 1/Lost - 1x01 - Pilot (1).mkv", // folder kept: mixed seasons
-		"Firefly/Firefly - 1x01 - Serenity.mkv",     // show folder never renamed
+		"Dexter/Dexter - 1x01 - Dexter.mkv",         // show folder never renamed
 		"The Wire/Season 02/Wire, The - 2x01 - Ebb Tide.mkv",
 		"The.Shield.S03.720p/Shield, The - 3x01 - Playing Tight.mkv",
 	}

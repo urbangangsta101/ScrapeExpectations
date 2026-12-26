@@ -25,18 +25,18 @@ func waitJob(t *testing.T, j *Job) []OrgResult {
 	return nil
 }
 
-func southPark(t *testing.T, root string) []RenameReq {
+func familyGuy(t *testing.T, root string) []RenameReq {
 	t.Helper()
 	mk(t, root,
-		"Downloads/South Park/S01/South.Park.S01E01.mkv", "Downloads/South Park/S01/South.Park.S01E01.en.srt",
-		"Downloads/South Park/S01/South.Park.S01E02.mkv", "Downloads/South Park/S01/folder.jpg")
-	os.WriteFile(filepath.Join(root, "Downloads/South Park/S01/South.Park.S01E01.mkv"), bytes.Repeat([]byte("v"), 3<<20), 0o644)
+		"Downloads/Family Guy/S01/Family.Guy.S01E01.mkv", "Downloads/Family Guy/S01/Family.Guy.S01E01.en.srt",
+		"Downloads/Family Guy/S01/Family.Guy.S01E02.mkv", "Downloads/Family Guy/S01/folder.jpg")
+	os.WriteFile(filepath.Join(root, "Downloads/Family Guy/S01/Family.Guy.S01E01.mkv"), bytes.Repeat([]byte("v"), 3<<20), 0o644)
 	old := time.Date(2001, 2, 3, 4, 5, 6, 0, time.UTC)
-	os.Chtimes(filepath.Join(root, "Downloads/South Park/S01/South.Park.S01E01.mkv"), old, old)
+	os.Chtimes(filepath.Join(root, "Downloads/Family Guy/S01/Family.Guy.S01E01.mkv"), old, old)
 	ids := addAll(t, "tv", filepath.Join(root, "Downloads"))
 	return []RenameReq{
-		{ID: ids["South.Park.S01E01.mkv"], NewName: "South Park - 1x01 - Cartman Gets an Anal Probe", Season: 1, Show: "South Park", Year: 1997},
-		{ID: ids["South.Park.S01E02.mkv"], NewName: "South Park - 1x02 - Weight Gain 4000", Season: 1, Show: "South Park", Year: 1997},
+		{ID: ids["Family.Guy.S01E01.mkv"], NewName: "Family Guy - 1x01 - Death Has a Shadow", Season: 1, Show: "Family Guy", Year: 1997},
+		{ID: ids["Family.Guy.S01E02.mkv"], NewName: "Family Guy - 1x02 - I Never Met the Dead Man", Season: 1, Show: "Family Guy", Year: 1997},
 	}
 }
 
@@ -66,21 +66,21 @@ func TestOrganise(t *testing.T) {
 		loadSettings()
 		return dir
 	}
-	season := "South Park (1997)/Season 01/"
-	ep1 := "South Park - 1x01 - Cartman Gets an Anal Probe"
+	season := "Family Guy (1997)/Season 01/"
+	ep1 := "Family Guy - 1x01 - Death Has a Shadow"
 
 	t.Run("move: season folder goes into the show folder (same drive)", func(t *testing.T) {
 		root := setup(t)
 		lib := filepath.Join(root, "TV")
 		os.MkdirAll(lib, 0o755)
 		setLib(t, "tv", "move", lib)
-		res := renameAndOrganise(t, "tv", southPark(t, root))
-		for _, f := range []string{ep1 + ".mkv", ep1 + ".en.srt", "South Park - 1x02 - Weight Gain 4000.mkv", "folder.jpg"} {
+		res := renameAndOrganise(t, "tv", familyGuy(t, root))
+		for _, f := range []string{ep1 + ".mkv", ep1 + ".en.srt", "Family Guy - 1x02 - I Never Met the Dead Man.mkv", "folder.jpg"} {
 			if !exists(filepath.Join(lib, season, f)) {
 				t.Errorf("missing in library: %s", f)
 			}
 		}
-		if exists(filepath.Join(root, "Downloads/South Park/S01")) || exists(filepath.Join(root, "Downloads/South Park/Season 01")) {
+		if exists(filepath.Join(root, "Downloads/Family Guy/S01")) || exists(filepath.Join(root, "Downloads/Family Guy/Season 01")) {
 			t.Error("season folder still in Downloads")
 		}
 		for _, r := range res {
@@ -99,7 +99,7 @@ func TestOrganise(t *testing.T) {
 		lib, _ := os.MkdirTemp(shm, "lib")
 		defer os.RemoveAll(lib)
 		setLib(t, "tv", "move", lib)
-		renameAndOrganise(t, "tv", southPark(t, root))
+		renameAndOrganise(t, "tv", familyGuy(t, root))
 		got := filepath.Join(lib, season, ep1+".mkv")
 		st, err := os.Stat(got)
 		if err != nil || st.Size() != 3<<20 {
@@ -108,13 +108,13 @@ func TestOrganise(t *testing.T) {
 		if st.ModTime().Year() != 2001 {
 			t.Error("modification time not kept")
 		}
-		if exists(filepath.Join(root, "Downloads/South Park/Season 01")) {
+		if exists(filepath.Join(root, "Downloads/Family Guy/Season 01")) {
 			t.Error("original not removed after the copy")
 		}
 		if _, errs, _, err := undoLast(); err != nil || len(errs) > 0 {
 			t.Fatalf("undo: %v %v", err, errs)
 		}
-		if !exists(filepath.Join(root, "Downloads/South Park/S01/South.Park.S01E01.mkv")) || !exists(filepath.Join(root, "Downloads/South Park/S01/South.Park.S01E01.en.srt")) {
+		if !exists(filepath.Join(root, "Downloads/Family Guy/S01/Family.Guy.S01E01.mkv")) || !exists(filepath.Join(root, "Downloads/Family Guy/S01/Family.Guy.S01E01.en.srt")) {
 			t.Error("undo didn't bring the files back")
 		}
 		if entries, _ := os.ReadDir(lib); len(entries) != 0 {
@@ -127,8 +127,8 @@ func TestOrganise(t *testing.T) {
 		lib := filepath.Join(root, "TV")
 		os.MkdirAll(lib, 0o755)
 		setLib(t, "tv", "copy", lib)
-		res := renameAndOrganise(t, "tv", southPark(t, root))
-		if !exists(filepath.Join(lib, season, ep1+".mkv")) || !exists(filepath.Join(root, "Downloads/South Park/Season 01", ep1+".mkv")) {
+		res := renameAndOrganise(t, "tv", familyGuy(t, root))
+		if !exists(filepath.Join(lib, season, ep1+".mkv")) || !exists(filepath.Join(root, "Downloads/Family Guy/Season 01", ep1+".mkv")) {
 			t.Error("copy should leave the renamed original and add a copy")
 		}
 		for _, r := range res {
@@ -137,7 +137,7 @@ func TestOrganise(t *testing.T) {
 			}
 		}
 		undoLast()
-		if exists(filepath.Join(lib, season, ep1+".mkv")) || !exists(filepath.Join(root, "Downloads/South Park/S01/South.Park.S01E01.mkv")) {
+		if exists(filepath.Join(lib, season, ep1+".mkv")) || !exists(filepath.Join(root, "Downloads/Family Guy/S01/Family.Guy.S01E01.mkv")) {
 			t.Error("undo of a copy should remove the copy and put the original name back")
 		}
 	})
@@ -147,11 +147,11 @@ func TestOrganise(t *testing.T) {
 		lib := filepath.Join(root, "TV")
 		mk(t, lib, season+ep1+".mkv") // episode 1 already there
 		setLib(t, "tv", "move", lib)
-		res := renameAndOrganise(t, "tv", southPark(t, root))
-		if !exists(filepath.Join(lib, season, "South Park - 1x02 - Weight Gain 4000.mkv")) {
+		res := renameAndOrganise(t, "tv", familyGuy(t, root))
+		if !exists(filepath.Join(lib, season, "Family Guy - 1x02 - I Never Met the Dead Man.mkv")) {
 			t.Error("episode 2 should be merged in")
 		}
-		if !exists(filepath.Join(root, "Downloads/South Park/Season 01", ep1+".mkv")) {
+		if !exists(filepath.Join(root, "Downloads/Family Guy/Season 01", ep1+".mkv")) {
 			t.Error("episode 1 must stay put rather than overwrite")
 		}
 		if b, _ := os.ReadFile(filepath.Join(lib, season, ep1+".mkv")); string(b) != "x" {

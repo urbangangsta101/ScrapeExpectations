@@ -20,7 +20,7 @@ const extrasFolder = "Other"
 
 var reExtraName = regexp.MustCompile(`(?i)(?:^|[\s._\-\[(])(?:featurettes?|behind[\s._-]?the[\s._-]?scenes|behindthescenes|bts|deleted[\s._-]?scenes?|alternate[\s._-]?(?:ending|scenes?)|extended[\s._-]?scenes?|making[\s._-]?of|interviews?|trailers?|teasers?|tv[\s._-]?spots?|bonus|extras?|gag[\s._-]?reel|bloopers?|outtakes?|promos?|vfx|b[\s._-]?roll|featurette|commentary|storyboards?|screen[\s._-]?tests?|music[\s._-]?video)(?:$|[\s._\-\])\d])|-(?:short|other|deleted|scene|clip)$`)
 
-// looksLikeExtra is the name test: "Evil.Dead.Featurette.mkv", "Deleted Scenes.mp4",
+// looksLikeExtra is the name test: "The.Howling.Featurette.mkv", "Deleted Scenes.mp4",
 // Plex-style "Anything-behindthescenes.mkv".
 func looksLikeExtra(name string) bool {
 	return reExtraName.MatchString(strings.TrimSuffix(name, filepath.Ext(name)))

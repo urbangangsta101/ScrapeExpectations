@@ -68,15 +68,15 @@ func TestMusicFoldersAndLibrary(t *testing.T) {
 	dl, lib := filepath.Join(dir, "DL"), filepath.Join(dir, "Music")
 	os.MkdirAll(lib, 0o755)
 	mk(t, dl,
-		"wall_rip/01 - In the Flesh.flac", "wall_rip/02 - Thin Ice.flac", "wall_rip/folder.jpg", "wall_rip/rip.log",
+		"rumours_rip/01 - Second Hand News.flac", "rumours_rip/02 - Dreams.flac", "rumours_rip/folder.jpg", "rumours_rip/rip.log",
 		"now/01 - a.mp3", "now/02 - b.mp3",
 		"mixed/01 - x.mp3", "mixed/02 - y.mp3",
 		"withvideo/01 - z.mp3", "withvideo/clip.mkv",
 		"Abbey/CD1/01 - Come Together.flac", "Abbey/CD2/01 - Here Comes.flac", "Abbey/cover.jpg")
 	ids := addAll(t, "music", dl)
-	wall := tags.Tags{Artist: "Pink Floyd", Album: "The Wall", Year: 1979}
-	setTags(t, ids["01 - In the Flesh.flac"], wall)
-	setTags(t, ids["02 - Thin Ice.flac"], wall)
+	wall := tags.Tags{Artist: "Fleetwood Mac", Album: "Rumours", Year: 1977}
+	setTags(t, ids["01 - Second Hand News.flac"], wall)
+	setTags(t, ids["02 - Dreams.flac"], wall)
 	setTags(t, ids["01 - a.mp3"], tags.Tags{Artist: "Blur", Album: "Now 30", Year: 1995})
 	setTags(t, ids["02 - b.mp3"], tags.Tags{Artist: "Oasis", Album: "Now 30", Year: 1995})
 	setTags(t, ids["01 - x.mp3"], tags.Tags{Artist: "A", Album: "One"})
@@ -88,9 +88,9 @@ func TestMusicFoldersAndLibrary(t *testing.T) {
 	for n, id := range ids {
 		reqs = append(reqs, RenameReq{ID: id, NewName: strings.TrimSuffix(n, filepath.Ext(n))})
 	}
-	// the tags being written win over the file's: the Wall's first track gets a year typed in
+	// the tags being written win over the file's: Rumours' first track gets a year typed in
 	for i := range reqs {
-		if reqs[i].ID == ids["01 - In the Flesh.flac"] {
+		if reqs[i].ID == ids["01 - Second Hand News.flac"] {
 			w := wall
 			reqs[i].Tags = &w
 		}
@@ -102,11 +102,11 @@ func TestMusicFoldersAndLibrary(t *testing.T) {
 		got[filepath.Base(f.From)] = filepath.Base(f.To) + "|" + f.Note
 	}
 	want := map[string]string{
-		"wall_rip":  "Pink Floyd - The Wall|",
-		"now":       "Various Artists - Now 30|",
-		"mixed":     "mixed|Not renamed: the tracks are from more than one album",
-		"withvideo": "Z - Zed|Not renamed: it holds other files (clip.mkv)",
-		"Abbey":     "The Beatles - Abbey Road|",
+		"rumours_rip": "Fleetwood Mac - Rumours|",
+		"now":         "Various Artists - Now 30|",
+		"mixed":       "mixed|Not renamed: the tracks are from more than one album",
+		"withvideo":   "Z - Zed|Not renamed: it holds other files (clip.mkv)",
+		"Abbey":       "The Beatles - Abbey Road|",
 	}
 	for k, v := range want {
 		if got[k] != v {
@@ -138,7 +138,7 @@ func TestMusicFoldersAndLibrary(t *testing.T) {
 	_ = wantLib
 	gotLib := tree(lib)
 	for _, w := range []string{
-		"Pink Floyd/The Wall (1979)/01 - In the Flesh.flac", "Pink Floyd/The Wall (1979)/folder.jpg", "Pink Floyd/The Wall (1979)/rip.log",
+		"Fleetwood Mac/Rumours (1977)/01 - Second Hand News.flac", "Fleetwood Mac/Rumours (1977)/folder.jpg", "Fleetwood Mac/Rumours (1977)/rip.log",
 		"Various Artists/Now 30 (1995)/01 - a.mp3", "Various Artists/Now 30 (1995)/02 - b.mp3",
 		"The Beatles/Abbey Road (1969)/CD1/01 - Come Together.flac", "The Beatles/Abbey Road (1969)/CD2/01 - Here Comes.flac", "The Beatles/Abbey Road (1969)/cover.jpg",
 		"A/One/01 - x.mp3", "A/Two/02 - y.mp3", "Z/Zed/01 - z.mp3",

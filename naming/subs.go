@@ -7,9 +7,9 @@ import (
 
 var reTok = regexp.MustCompile(`[a-z0-9]+`)
 
-// Tokens splits a name into lower-case words and numbers: "Evil.Dead_(1981)" -> evil dead 1981.
+// Tokens splits a name into lower-case words and numbers: "Evil.Dead_(1981)" -> howling 1981.
 // Words run together are split where the case or letters/digits change:
-// "Apollo13_EnglishSubs" -> apollo 13 english subs.
+// "District9_EnglishSubs" -> district 9 english subs.
 func Tokens(s string) []string {
 	s = reCamel.ReplaceAllString(s, "$1 $2")
 	s = reLetterDigit.ReplaceAllString(s, "$1 $2")
@@ -137,7 +137,7 @@ func SubtitleSuffixLen(stem string, prefixes [][]string) (string, int) {
 			addFlag(subFlags[t])
 		case subLang[t] != "":
 			// a language spelt out ("english", "eng") beats a two-letter code, which is often
-			// a word of the title ("IT 1990 english subs" is English, not Italian)
+			// a word of the title ("No Country for Old Men english subs" is English, not Norwegian)
 			if lang == "" || weak && len(t) > 2 {
 				lang, weak = subLang[t], len(t) <= 2
 			}
@@ -162,7 +162,7 @@ func SubtitleSuffixLen(stem string, prefixes [][]string) (string, int) {
 }
 
 // prefixLen says how many of toks spell out the name p, ignoring how it's split:
-// "apollo13 ..." and "apollo 13 ..." both begin with "apollo 13". 0 when they don't.
+// "district9 ..." and "district 9 ..." both begin with "district 9". 0 when they don't.
 func prefixLen(toks, p []string) int {
 	if len(p) == 0 {
 		return 0

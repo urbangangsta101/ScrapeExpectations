@@ -256,7 +256,7 @@ func makeGroups(mode string, ids []int) []Group {
 			g := Group{Label: p.Title, Query: p.Title, Year: p.Year}
 			// what the file says about itself: its title tag, often the release name
 			if vi := tags.ReadVideoInfo(it.Path); vi.Title != "" {
-				// tag titles can carry a disc number ("BATTLE ROYALE DISC 1")
+				// tag titles can carry a disc number ("CASINO ROYALE DISC 1")
 				t := naming.ParseMovie(reTagDisc.ReplaceAllString(vi.Title, "") + ".mkv")
 				y := t.Year
 				if y == 0 {
@@ -266,11 +266,11 @@ func makeGroups(mode string, ids []int) []Group {
 					switch {
 					case p.Year == 0 && (y > 0 || closeTitle(t.Title, p.Title)):
 						// the tag says more (a year), or is the name spelt properly
-						// ("BATTLE ROYALE" for "battleroyal"): search it first
+						// ("CASINO ROYALE" for "casinoroyal"): search it first
 						g.Query, g.Year, g.Alt, g.AltYear = t.Title, y, p.Title, p.Year
 					case p.Year > 0 && y == p.Year:
 						// the same year but another title: the file was renamed badly
-						// ("Untitled Movie 1966" holding "Grand.Prix.1966.1080p..."): the tag first
+						// ("Untitled Movie 1964" holding "Goldfinger.1964.1080p..."): the tag first
 						g.Query, g.Alt, g.AltYear = t.Title, p.Title, p.Year
 					default:
 						g.Alt, g.AltYear = t.Title, y

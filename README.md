@@ -16,15 +16,15 @@
 ---
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="Scrape Expectations renaming a folder of badly named Firefly episodes" width="900">
+  <img src="docs/screenshot.png" alt="Scrape Expectations renaming a folder of badly named Breaking Bad episodes" width="900">
 </p>
 
 ## What it does
 
 Point Scrape Expectations at a folder of badly named files, such as
-`firefly.s01e01.720p.hdtv.mkv`, `thewall.1982.1080p.mkv` or `25 3Oh3 Feat Katy Perry - Starstrukk.mp3`.
+`breaking.bad.s01e01.720p.hdtv.mkv`, `thedarkknight.2008.1080p.mkv` or `07 eminem ft rihanna - love the way you lie.mp3`.
 It works out what each one is, looks it up online, and shows you a preview of the new names:
-`Firefly - 1x01 - Serenity`, `Pink Floyd - The Wall (1982)`, `3OH!3 - Starstrukk (feat. Katy Perry)`.
+`Breaking Bad - 1x01 - Pilot`, `The Dark Knight (2008)`, `Eminem - Love the Way You Lie (feat. Rihanna)`.
 Press **Rename** and it renames them. It can also move everything into a tidy, Plex-friendly
 library, fix the music tags and fetch subtitles. If you change your mind, **Undo** puts it all back.
 
@@ -38,7 +38,7 @@ library, fix the music tags and fetch subtitles. If you change your mind, **Undo
 - Notes in each folder showing which episodes are missing
 
 **Movies**
-- Finds films from messy names: run-together words (`evildeadburn2006`), small spelling slips (`battleroyal`), junk tags and release-group names
+- Finds films from messy names: run-together words (`thedarkknight`), small spelling slips (`jurasic park`), junk tags and release-group names
 - Uses the title stored inside the video file when the file name is wrong
 - Editions such as Extended, Unrated or Director's Cut, using the film's runtime to tell versions apart
 - Puts extras (featurettes, deleted scenes and so on) in an `Other` folder, the way Plex expects

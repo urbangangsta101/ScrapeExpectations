@@ -13,13 +13,13 @@ func TestMovieSubtitles(t *testing.T) {
 	loadSettings()
 	root := filepath.Join(dir, "Movies")
 	mk(t, root,
-		"Evil Dead 1981/The.Evil.Dead.1981.1080p.BluRay.mkv",
-		"Evil Dead 1981/evil.dead.english.srt",
-		"Evil Dead 1981/The.Evil.Dead.1981.1080p.BluRay.eng.forced.srt",
-		"Evil Dead 1981/French.srt",
-		"Evil Dead 1981/2_English.srt", // clashes with evil.dead.english: left alone
-		"Evil Dead 1981/evil.dead.en.hi.srt",
-		"Evil Dead 1981/The.Evil.Dead.1981.1080p.BluRay.nfo",
+		"Howling 1981/The.Howling.1981.1080p.BluRay.mkv",
+		"Howling 1981/the.howling.english.srt",
+		"Howling 1981/The.Howling.1981.1080p.BluRay.eng.forced.srt",
+		"Howling 1981/French.srt",
+		"Howling 1981/2_English.srt", // clashes with the.howling.english: left alone
+		"Howling 1981/the.howling.en.hi.srt",
+		"Howling 1981/The.Howling.1981.1080p.BluRay.nfo",
 		"Johnny English 2003/Johnny.English.2003.720p.mkv",
 		"Johnny English 2003/johnny.english.fr.srt",
 		"Johnny English 2003/johnny.english.srt",
@@ -28,7 +28,7 @@ func TestMovieSubtitles(t *testing.T) {
 	)
 	ids := addAll(t, "movie", root)
 	reqs := []RenameReq{
-		{ID: ids["The.Evil.Dead.1981.1080p.BluRay.mkv"], NewName: "Evil Dead, The (1981)"},
+		{ID: ids["The.Howling.1981.1080p.BluRay.mkv"], NewName: "Howling, The (1981)"},
 		{ID: ids["Johnny.English.2003.720p.mkv"], NewName: "Johnny English (2003)"},
 		{ID: ids["Alien.1979.mkv"], NewName: "Alien (1979)"},
 		{ID: ids["Aliens.1986.mkv"], NewName: "Aliens (1986)"},
@@ -39,13 +39,13 @@ func TestMovieSubtitles(t *testing.T) {
 	}
 	res, _, _ := doRenames(reqs, false, "movie")
 	want := []string{
-		"Evil Dead, The (1981)/Evil Dead, The (1981).mkv",
-		"Evil Dead, The (1981)/Evil Dead, The (1981).en.srt",
-		"Evil Dead, The (1981)/Evil Dead, The (1981).en.forced.srt",
-		"Evil Dead, The (1981)/Evil Dead, The (1981).fr.srt",
-		"Evil Dead, The (1981)/Evil Dead, The (1981).en.sdh.srt",
-		"Evil Dead, The (1981)/2_English.srt",
-		"Evil Dead, The (1981)/Evil Dead, The (1981).nfo",
+		"Howling, The (1981)/Howling, The (1981).mkv",
+		"Howling, The (1981)/Howling, The (1981).en.srt",
+		"Howling, The (1981)/Howling, The (1981).en.forced.srt",
+		"Howling, The (1981)/Howling, The (1981).fr.srt",
+		"Howling, The (1981)/Howling, The (1981).en.sdh.srt",
+		"Howling, The (1981)/2_English.srt",
+		"Howling, The (1981)/Howling, The (1981).nfo",
 		"Johnny English (2003)/Johnny English (2003).fr.srt",
 		"Johnny English (2003)/Johnny English (2003).srt",
 		"Two/english.srt",
@@ -64,8 +64,8 @@ func TestMovieSubtitles(t *testing.T) {
 	if _, errs, _, err := undoLast(); err != nil || len(errs) > 0 {
 		t.Fatalf("undo: %v %v", err, errs)
 	}
-	for _, w := range []string{"Evil Dead 1981/evil.dead.english.srt", "Evil Dead 1981/The.Evil.Dead.1981.1080p.BluRay.eng.forced.srt",
-		"Evil Dead 1981/The.Evil.Dead.1981.1080p.BluRay.nfo", "Johnny English 2003/johnny.english.fr.srt", "Heat (1995)/heat.eng.srt"} {
+	for _, w := range []string{"Howling 1981/the.howling.english.srt", "Howling 1981/The.Howling.1981.1080p.BluRay.eng.forced.srt",
+		"Howling 1981/The.Howling.1981.1080p.BluRay.nfo", "Johnny English 2003/johnny.english.fr.srt", "Heat (1995)/heat.eng.srt"} {
 		if !exists(filepath.Join(root, filepath.FromSlash(w))) {
 			t.Errorf("not restored by undo: %s", w)
 		}

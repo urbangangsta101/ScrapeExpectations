@@ -22,7 +22,7 @@ func TestParseTV(t *testing.T) {
 		{"Lost 1x01-1x02 Pilot.mkv", "Lost", 0, 1, []int{1, 2}, false},
 		{"[SubsPlease] Frieren - 12 (1080p) [ABCD1234].mkv", "Frieren", 0, 0, []int{12}, true},
 		{"One Piece Episode 1071.mkv", "One Piece", 0, 0, []int{1071}, true},
-		{"Firefly Season 1 Episode 4.mp4", "Firefly", 0, 1, []int{4}, false},
+		{"Breaking Bad Season 1 Episode 4.mp4", "Breaking Bad", 0, 1, []int{4}, false},
 		{"Show_Name_S2E7.mkv", "Show Name", 0, 2, []int{7}, false},
 		{`C:\TV\The Wire\Season 3\S03E04.mkv`, "The Wire", 0, 3, []int{4}, false},
 	}
@@ -79,7 +79,7 @@ func TestParseMovie(t *testing.T) {
 		year  int
 		part  int
 	}{
-		{"The.Evil.Dead.1981.1080p.BluRay.x264.mkv", "The Evil Dead", 1981, 0},
+		{"The.Howling.1981.1080p.BluRay.x264.mkv", "The Howling", 1981, 0},
 		{"Alien Romulus (2024).mp4", "Alien Romulus", 2024, 0},
 		{"2001.A.Space.Odyssey.1968.REMASTERED.mkv", "2001 A Space Odyssey", 1968, 0},
 		{"Blade Runner 2049 (2017) [1080p].mkv", "Blade Runner 2049", 2017, 0},
@@ -103,8 +103,8 @@ func TestNames(t *testing.T) {
 			t.Errorf("got %q want %q", got, want)
 		}
 	}
-	check(MovieName(DefaultMovieTemplate, "The Evil Dead", 1981, 0, on), "Evil Dead, The (1981)")
-	check(MovieName(DefaultMovieTemplate, "The Evil Dead", 1981, 0, off), "The Evil Dead (1981)")
+	check(MovieName(DefaultMovieTemplate, "The Howling", 1981, 0, on), "Howling, The (1981)")
+	check(MovieName(DefaultMovieTemplate, "The Howling", 1981, 0, off), "The Howling (1981)")
 	check(MovieName(DefaultMovieTemplate, "Alien: Romulus", 2024, 0, on), "Alien - Romulus (2024)")
 	check(MovieName(DefaultMovieTemplate, "The Lord of the Rings: The Two Towers", 2002, 0, on), "Lord of the Rings, The - The Two Towers (2002)")
 	check(MovieName(DefaultMovieTemplate, "Theodore Rex", 1995, 0, on), "Theodore Rex (1995)")
@@ -114,7 +114,8 @@ func TestNames(t *testing.T) {
 	check(TVName(DefaultTVTemplate, "Lost", 0, []Episode{{1, 1, "Pilot (1)"}, {1, 2, "Pilot (2)"}}, on), "Lost - 1x01 & 1x02 - Pilot (1) & Pilot (2)")
 	check(TVName(DefaultTVTemplate, "Lost", 0, []Episode{{1, 23, "Exodus (1)"}, {1, 24, "Exodus (2)"}, {1, 25, "Exodus (3)"}}, on), "Lost - 1x23 & 1x24 & 1x25 - Exodus (1) & Exodus (2) & Exodus (3)")
 	check(TVName("S{season:00}E{episode:00} - {title}", "Lost", 0, []Episode{{1, 1, "Pilot (1)"}, {1, 2, "Pilot (2)"}}, on), "S01E01 & S01E02 - Pilot (1) & Pilot (2)")
-	check(TVName(DefaultTVTemplate, "Star Trek: Picard", 0, []Episode{{1, 10, "Et in Arcadia Ego: Part 2"}}, off), "Star Trek - Picard - 1x10 - Et in Arcadia Ego - Part 2")
+	check(TVName(DefaultTVTemplate, "Star Wars: Andor", 0, []Episode{{1, 10, "One Way Out"}}, off), "Star Wars - Andor - 1x10 - One Way Out")
+	check(TVName(DefaultTVTemplate, "The Mandalorian", 0, []Episode{{2, 2, "Chapter 10: The Passenger"}}, off), "The Mandalorian - 2x02 - Chapter 10 - The Passenger")
 	check(TVName(DefaultTVTemplate, "Frieren", 0, []Episode{{1, 112, ""}}, off), "Frieren - 1x112")
 	check(MusicName(DefaultMusicTemplate, 3, 1, "Paranoid Android", "Radiohead", "OK Computer", 1997), "03 - Paranoid Android")
 }
@@ -179,7 +180,7 @@ func TestPartMarker(t *testing.T) {
 			t.Errorf("PartMarker(%q) = %q %d %v", in, b, n, ok)
 		}
 	}
-	for _, in := range []string{"Part Time Lover", "The Party", "Tabula Rasa", "(1)", "Catch-22", "Apollo 13"} {
+	for _, in := range []string{"Part Time Lover", "The Party", "Tabula Rasa", "(1)", "Catch-22", "District 9"} {
 		if _, _, ok := PartMarker(in); ok {
 			t.Errorf("PartMarker(%q) should not match", in)
 		}
@@ -187,31 +188,31 @@ func TestPartMarker(t *testing.T) {
 }
 
 func TestSubtitleSuffix(t *testing.T) {
-	evil := [][]string{Tokens("The.Evil.Dead.1981.1080p.BluRay.x264-GRP"), Tokens("Evil Dead, The"), Tokens("The Evil Dead"), Tokens("Evil Dead")}
+	howling := [][]string{Tokens("The.Howling.1981.1080p.BluRay.x264-GRP"), Tokens("Howling, The"), Tokens("The Howling"), Tokens("Howling")}
 	johnny := [][]string{Tokens("Johnny.English.2003.720p"), Tokens("Johnny English")}
 	cases := []struct {
 		stem string
 		pre  [][]string
 		want string
 	}{
-		{"evil.dead.english", evil, "en"},
+		{"the.howling.english", howling, "en"},
 		{"johnny.english.fr", johnny, "fr"},
 		{"johnny.english", johnny, ""},
 		{"Johnny.English.2003.720p.English", johnny, "en"},
-		{"The.Evil.Dead.1981.1080p.BluRay.x264-GRP.eng", evil, "en"},
-		{"English", evil, "en"},
-		{"2_English", evil, "en"},
-		{"eng.forced", evil, "en.forced"},
-		{"Evil.Dead.English.SDH", evil, "en.sdh"},
-		{"evil.dead.en.hi", evil, "en.sdh"},
-		{"evil.dead.English (Hearing Impaired)", evil, "en.sdh"},
-		{"evil dead", evil, ""},
-		{"evil.dead.pt-br", evil, "pt-BR"},
-		{"French", evil, "fr"},
-		{"Spanish (Latin America)", evil, "es"},
-		{"Chinese (Simplified)", evil, "zh"},
-		{"evil.dead.hi", evil, "hi"},
-		{"The Evil Dead.Deutsch.Forced", evil, "de.forced"},
+		{"The.Howling.1981.1080p.BluRay.x264-GRP.eng", howling, "en"},
+		{"English", howling, "en"},
+		{"2_English", howling, "en"},
+		{"eng.forced", howling, "en.forced"},
+		{"Howling.English.SDH", howling, "en.sdh"},
+		{"the.howling.en.hi", howling, "en.sdh"},
+		{"the.howling.English (Hearing Impaired)", howling, "en.sdh"},
+		{"howling", howling, ""},
+		{"the.howling.pt-br", howling, "pt-BR"},
+		{"French", howling, "fr"},
+		{"Spanish (Latin America)", howling, "es"},
+		{"Chinese (Simplified)", howling, "zh"},
+		{"the.howling.hi", howling, "hi"},
+		{"The Howling.Deutsch.Forced", howling, "de.forced"},
 	}
 	for _, c := range cases {
 		if got := SubtitleSuffix(c.stem, c.pre); got != c.want {

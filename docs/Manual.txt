@@ -90,7 +90,7 @@ TV:     Show - 1x03 - Episode Title
         Several episodes in one file: Show - 1x01 & 1x02 - Title (1) & Title (2)
 Movies: Movie Title (1981), "Title: Subtitle" becomes "Title - Subtitle"
 Music:  01 - Track Name   (multi-disc albums: 1-01 - Track Name)
-"Move The to the end" (on by default) gives "Evil Dead, The (1981)".
+"Move The to the end" (on by default) gives "Howling, The (1981)".
 All of these can be changed in Settings.
 
 LOOK-UP SOURCES
@@ -128,7 +128,7 @@ Fix match does the same.
 
 EPISODE ORDER (aired, DVD and others)
 -------------------------------------
-Some shows are numbered differently on DVD than when first aired (Firefly, Futurama,
+Some shows are numbered differently on DVD than when first aired (Breaking Bad, Futurama,
 Star Wars: The Clone Wars...), and streaming services sometimes use their own order.
 1. Press Look up as usual. The files are matched by the numbers in their names, read as
    aired order.
@@ -185,15 +185,15 @@ Settings > Naming, for music:
                                               beside them aren't touched)
 The Clear metadata button clears the ticked files' tags at any time.
 
-How a song is recognised: featured artists are set aside ("3Oh3 Feat Katy Perry" is
-3Oh3; "(feat. Katy Perry)" in a title doesn't count). Artists are compared by their
-letters and digits, without a leading "The": "3Oh3" is "3OH!3", "C90'S" is "The C90s",
-and "Warren G and Nate Dogg" is Warren G. Titles allow a slip or two ("Regulaters" is
-"Regulate", "Heaven Is Halfpipe" is "Heaven Is a Halfpipe", "Will2K" is "Will 2K"), and
-a subtitle in brackets like "(If I Die)" is ignored. A remix, live take or other version
-is compared on its own: "(Flight Facilites Remix)" finds the Flight Facilities remix,
+How a song is recognised: featured artists are set aside ("Blink182 Feat Robert Smith" is
+Blink182; "(feat. Robert Smith)" in a title doesn't count). Artists are compared by their
+letters and digits, without a leading "The": "Blink182" is "blink-182", "B-52'S" is "The B-52's",
+and "Kanye West and Jamie Foxx" is Kanye West. Titles allow a slip or two ("Gold Digga" is
+"Gold Digger", "Cant Help Falling Love" is "Can't Help Falling in Love", "Summerof69" is "Summer of '69"), and
+a subtitle in brackets like "(From Blue Hawaii)" is ignored. A remix, live take or other version
+is compared on its own: "(Paul Oakenfeld Remix)" finds the Paul Oakenfold remix,
 never the original song, as long as the remix is listed. If a file's version isn't
-listed anywhere ("My Immortal (Guitar Version)"), it's named as the song itself and the
+listed anywhere ("Wonderwall (Acoustic Version)"), it's named as the song itself and the
 Status column says so. "Original Mix", "Remastered" and years don't count.
 
 Possible duplicates, on every tab: after a look-up (and when you type a new name), files
@@ -209,14 +209,14 @@ The largest copy is kept ("Has duplicate"). Move duplicates puts the other copie
 own subtitles along), so they never clash in your library; Undo last rename puts them
 back. Rename warns if duplicates are still on the list. When the first search
 finds nothing, it's tried without featured artists, with typos fixed, with letters and
-numbers spaced ("Will 2K"), without the remix part, by title alone and finally every
+numbers spaced ("Summer of '69"), without the remix part, by title alone and finally every
 song by the artist; each result is still checked against the song and artist.
 
 Web addresses in tags ("www.site.com", "[site.co.uk]", "http://...") are ignored when
 searching; the tag's other words are still used. A web address in any tag (title,
 artist, album, album artist or genre) means a download site has been at the tags, so
-the file name is checked first: "Slipknot - Devil In I.mp3" is searched as Slipknot's
-"Devil In I" whatever the tags say, and an artist tag that was only a web address is
+the file name is checked first: "Linkin Park - Numb.mp3" is searched as Linkin Park's
+"Numb" whatever the tags say, and an artist tag that was only a web address is
 filled in from the file name. A search with an artist always goes before one with only
 a song title, which could match anyone's song of that name. MP3 tags are read in every common
 form: ID3v2.2/2.3/2.4 (any text encoding), ID3v1 and APE.
@@ -225,21 +225,21 @@ Episode numbers are read in all the usual forms: S01E05, S1E5, S01EP05, 1x05 and
 
 Movies: a source returning a single film isn't taken as the match unless its title is the
 one asked for (or a letter or two off). A title written "Name: Title" also matches on
-either part ("Pink Floyd: The Wall" for "thewall 1982"), but only when no title matches
+either part ("Star Wars: The Empire Strikes Back" for "theempirestrikesback 1980"), but only when no title matches
 whole. The video's own title tag is read for every movie: when it has the same year as
 the file name but a different title, it's taken to be the real title of a badly renamed
-file and searched first ("Untitled Movie 1966.mkv" holding "Grand.Prix.1966.1080p...").
+file and searched first ("Untitled Movie 1964.mkv" holding "Goldfinger.1964.1080p...").
 
 TV miniseries in one file: a whole miniseries saved as one video and named like a film
-("Stephen-King's-IT-1990-1080p.mp4", both parts of the 1990 series) lands on the Movies
+("Stephen-King's-The-Stand-1994-1080p.mp4", the whole 1994 series) lands on the Movies
 tab. When no film is found and the name has a year, your TV sources are checked for a
 show of that title from that year with one short season (12 episodes at most). If one
 is listed, the file moves to the TV Shows tab, matched there as all the parts its
-length covers ("Stephen King's It - 1x01 & 1x02 - Part 1 & Part 2"), and goes into your
-TV library like any episode. Its subtitles go with it ("IT 1990 english subs.srt"
+length covers ("Stand, The - 1x01 & 1x02 - Part 1 & Part 2"), and goes into your
+TV library like any episode. Its subtitles go with it ("The Stand 1994 english subs.srt"
 becomes "... .en.srt"). Without a year, a film is never taken for a series.
 
-Names written with hyphens for spaces ("Stephen-King's-IT-1990-1080p") are read as
+Names written with hyphens for spaces ("Stephen-King's-The-Stand-1994-1080p") are read as
 words; a single hyphen ("Spider-Man") is kept. Spaces typed twice by mistake don't
 count anywhere ("Artist  - Song"), and "Artist -Song" or "Artist- Song" is read as
 Artist and Song too. In subtitle names, a language written out ("english", "eng") wins
@@ -247,9 +247,9 @@ over a two-letter code that's really a word of the title ("IT").
 
 Movies: when the file name has no year, the video's own title tag is used too (MP4s and
 most MKVs have one, often the release name with title and year). A disc or part number
-at its end ("BATTLE ROYALE DISC 1", "... CD2", "... D1") is left out. The tag is searched
-first when it has a year, or when it's the file name written properly ("BATTLE ROYALE"
-for "battleroyal.1080p.x264.mkv"); otherwise the file name goes first. If the first
+at its end ("CASINO ROYALE DISC 1", "... CD2", "... D1") is left out. The tag is searched
+first when it has a year, or when it's the file name written properly ("CASINO ROYALE"
+for "casinoroyal.1080p.x264.mkv"); otherwise the file name goes first. If the first
 search doesn't give a sure match, the other is searched too: a sure match there is
 taken, or both lists are offered to choose from.
 TV: a file with no episode number in its name but show, season and episode tags (as
@@ -265,21 +265,21 @@ out. A file renamed or moved in one tab also leaves the other tab's list.
 
 WORDS RUN TOGETHER
 ------------------
-File names like "evildeadburn.2026.mkv", "evildeadburn2006.mkv", "battleroyal.mkv" or
-"southpark1x01.mkv" are handled: a year or episode number run onto the name is split
-off, and if the name as written finds nothing that matches, it's split into the likeliest English words ("evil
-dead burn") and searched again. Names that are already found as written are left alone
-("southpark" finds South Park). If a search with the year from the file name finds
+File names like "savingprivateryan.1998.mkv", "thedarkknight2008.mkv", "casinoroyal.mkv" or
+"familyguy1x01.mkv" are handled: a year or episode number run onto the name is split
+off, and if the name as written finds nothing that matches, it's split into the likeliest English words ("saving
+private ryan") and searched again. Names that are already found as written are left alone
+("familyguy" finds Family Guy). If a search with the year from the file name finds
 nothing, it's tried again without it, in case the year is wrong. Word frequencies: Peter Norvig's list from the Google Web
 Trillion Word Corpus, as packaged by the wordsegment project (Apache 2.0).
 
 Small spelling slips are caught too, mostly a missing, extra, swapped or wrong letter:
-"battleroyal.1080p.x264.mkv" finds Battle Royale and "the godfathr" finds The Godfather. When a search
+"casinoroyal.1080p.x264.mkv" finds Casino Royale and "the godfathr" finds The Godfather. When a search
 returns a title one letter off (two letters for titles of 9+ letters), with the year
 within one if the file has one, and it's the only such title, it's picked as the match.
 If nothing that comes back is within a letter or two of the name, a few likely fixes are
 searched for: an uncommon word swapped for a much more common one, a word with a letter
-added ("battle royal" -> "battle royale"), then the main words on their own ("battle").
+added ("casino royal" -> "casino royale"), then the main words on their own ("casino").
 Their results count only if one is within a letter or two of the whole name. When
 several equally close results share one title (a film listed twice), the source's top
 one is taken, or the one matching the year in the file name. Short titles (under 6 letters)
@@ -305,10 +305,10 @@ stay where they are. The status line says how many were set aside.
 MISSING EPISODES AND TRACKS
 ---------------------------
 After Look up, each folder's heading says whether its season(s) or album are complete:
-"South Park - Season 01: Missing 2 of 10 (1x04, 1x07)" in orange (a long list ends
-"... and 9 more"), or "South Park - Season 01: Complete (10 episodes)" in green; for
-music "Pink Floyd - The Wall (1979): Missing 2 of 26 tracks (05 The Thin Ice, 12 Mother)",
-or "Pink Floyd - The Wall (1979): Complete (26 tracks)". A file holding two episodes counts for both, episodes
+"Family Guy - Season 01: Missing 2 of 10 (1x04, 1x07)" in orange (a long list ends
+"... and 9 more"), or "Family Guy - Season 01: Complete (10 episodes)" in green; for
+music "Fleetwood Mac - Rumours (1977): Missing 2 of 26 tracks (05 Dreams, 12 Mother)",
+or "Fleetwood Mac - Rumours (1977): Complete (26 tracks)". A file holding two episodes counts for both, episodes
 not shown yet aren't counted, and specials are left out (there are often dozens). Each
 note names the show, so a folder holding several shows is clear.
 
@@ -360,7 +360,7 @@ SUBTITLES IN A MOVIE'S FOLDER (Settings, on by default)
 -------------------------------------------------------
 When a folder holds just one movie, every subtitle file in it is renamed to match the
 movie, keeping what the old name said about language and type:
-  evil.dead.english.srt          -> Evil Dead, The (1981).en.srt
+  the.howling.english.srt          -> Howling, The (1981).en.srt
   johnny.english.fr.srt          -> Johnny English (2003).fr.srt   ("english" is the title)
   2_English.SDH.srt              -> ....en.sdh.srt
   eng.forced.srt                 -> ....en.forced.srt
@@ -370,8 +370,8 @@ name, the one clearly named after the movie wins and the other is left alone.
 Subtitles in a "Subs", "Sub", "Subtitles" or "SRT" folder inside the movie's folder are
 included, and are moved out beside the movie as they're renamed.
 Names don't have to match the video's: words run together, CamelCase and "13"/"Apollo"
-style joins are split apart, so "Apollo13_EnglishSubs.srt" pairs with
-"apollo-13-1080p-x264.mp4" and becomes "Apollo 13 (1995).en.srt".
+style joins are split apart, so "District9_EnglishSubs.srt" pairs with
+"district-9-1080p-x264.mp4" and becomes "District 9 (2009).en.srt".
 When a folder holds several movies, each subtitle goes to the movie whose title (or old
 file name) it matches best. A subtitle that matches two movies equally is left alone
 with a note, and one that better matches a video you didn't select is not touched.
@@ -428,12 +428,12 @@ empty. Paths pasted into Settings are tidied: spaces and the quote marks Explore
 nearest folder left is /media, /mnt and so on), it isn't made, so files never land on
 the system disk by mistake: plug the drive in and try again.
 Files are placed the way Plex expects:
-  TV:     <TV folder>\South Park (1997)\Season 01\South Park - 1x01 - ....mkv
+  TV:     <TV folder>\Family Guy (1997)\Season 01\Family Guy - 1x01 - ....mkv
   Movies: <Movies folder>\The Matrix (1999)\The Matrix (1999).mkv
-  Music:  <Music folder>\Pink Floyd\The Wall (1979)\01 - In the Flesh.flac
-          or <Music folder>\Pink Floyd - The Wall\01 - In the Flesh.flac
+  Music:  <Music folder>\Fleetwood Mac\Rumours (1977)\01 - Second Hand News.flac
+          or <Music folder>\Fleetwood Mac - Rumours\01 - Second Hand News.flac
 For music, choose the album folders in the Music row: "Artist - Album" or
-"Artist \ Album", and tick "Add the release year" for "... The Wall (1979)". A live
+"Artist \ Album", and tick "Add the release year" for "... Rumours (1977)". A live
 example shows the result. The same choice names album folders renamed in place. The artist is the
 album artist when the files have one, and compilations by several artists go under
 "Various Artists". "Disc 1, Disc 2 folders" splits albums whose tracks carry more than one
@@ -454,7 +454,7 @@ the copies it made.
 
 Put singles in a Singles folder (Music, off by default): songs found as singles go loose
 into one "Singles" folder in the music library, with no artist or album folders:
-Singles\Radiohead - Creep.mp3, Singles\Slipknot - Devil In I.mp3. Only real singles go
+Singles\Radiohead - Creep.mp3, Singles\Linkin Park - Numb.mp3. Only real singles go
 there: a song that's the only one from its album in its folder. Two or more songs from
 the same album in a folder are kept together as that album, even if each was looked up
 on its own. A lone song sitting in an album's folder is checked against that album
@@ -469,8 +469,8 @@ Album tracks keep their usual names with track numbers.
 
 Remove folders left empty after moving (on by default): once the files have moved into
 your library, any folder they leave empty in the folder you scanned is removed, and then
-its parent if that is now empty too, e.g. "Downloads\tvshow" goes once its Star Trek
-episodes are in "TV Shows\Star Trek (1966)". The folder you scanned itself always stays,
+its parent if that is now empty too, e.g. "Downloads\tvshow" goes once its The Simpsons
+episodes are in "TV Shows\The Simpsons (1966)". The folder you scanned itself always stays,
 as do folders holding anything else. A folder holding only Thumbs.db, desktop.ini or
 .DS_Store counts as empty (those go to the Recycle Bin). Undo puts the folders back.
 
@@ -481,7 +481,7 @@ Season folders: a folder like "S01" or "Season 1" holding season 1 episodes beco
 sits inside the show's own folder, so the show's name is never lost. A folder holding
 episodes from more than one season is left alone.
 Album folders: a folder whose tracks are all from the same album (by their tags) is
-renamed as chosen under After renaming > Music ("Pink Floyd - The Wall", or "The Wall"
+renamed as chosen under After renaming > Music ("Fleetwood Mac - Rumours", or "Rumours"
 when albums go inside artist folders; with "(1979)" if the year is ticked).
 Cover art, cue sheets, logs and CD1/CD2 folders are fine inside it; other tracks, videos
 or folders leave it unchanged (the confirm box says why).

@@ -57,7 +57,7 @@ func movieNamePrefixes(oldStem, oldPath, newName string) [][]string {
 			return
 		}
 		out = append(out, naming.Tokens(t))
-		// "Evil Dead, The" <-> "The Evil Dead", and without "The" at all
+		// "Howling, The" <-> "The Howling", and without "The" at all
 		if i := strings.LastIndex(t, ", The"); i > 0 {
 			out = append(out, naming.Tokens("The "+t[:i]+t[i+5:]), naming.Tokens(t[:i]+t[i+5:]))
 		}
@@ -107,10 +107,10 @@ func subtitlesIn(dir string) []subFile {
 }
 
 // planMovieSubs works out how to rename subtitle files so they match their movie's new
-// name: "evil.dead.english.srt" -> "Evil Dead, The (1981).en.srt". In a folder holding one
+// name: "the.howling.english.srt" -> "Howling, The (1981).en.srt". In a folder holding one
 // movie, every subtitle there (and in its Subs folder) is that movie's. In a folder holding
 // several, each subtitle goes to the movie whose title its name begins with, however it's
-// written ("Apollo13_EnglishSubs.srt" is Apollo 13's). It runs before anything is renamed.
+// written ("District9_EnglishSubs.srt" is District 9's). It runs before anything is renamed.
 func planMovieSubs(reqs []RenameReq) []SubPlan {
 	type movie struct {
 		rq       RenameReq

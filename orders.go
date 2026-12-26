@@ -129,7 +129,7 @@ func normTitle(s string) string {
 }
 
 // fileTitle is the episode title written in a file name after its episode number:
-// "Firefly - 1x01 - The Train Job" -> "The Train Job". Empty when there isn't one.
+// "Breaking Bad - 1x01 - Cancer Man" -> "Cancer Man". Empty when there isn't one.
 func fileTitle(path string) string {
 	base := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
 	loc := reEpMark.FindStringIndex(base)

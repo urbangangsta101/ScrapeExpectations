@@ -54,7 +54,7 @@ var reTechJunk = regexp.MustCompile(`(?i)\b(2160p|1080p|1080i|720p|576p|480p|uhd
 func clean(s string) string {
 	s = reBrackets.ReplaceAllString(s, " ")
 	s = strings.NewReplacer(".", " ", "_", " ").Replace(s)
-	// hyphens standing in for spaces: "Stephen-King's-IT-1990-1080p" (but "Spider-Man" keeps its)
+	// hyphens standing in for spaces: "Stephen-King's-The-Stand-1994-1080p" (but "Spider-Man" keeps its)
 	if !strings.Contains(strings.TrimSpace(s), " ") && strings.Count(s, "-") >= 2 {
 		s = strings.ReplaceAll(s, "-", " ")
 	}
@@ -230,10 +230,10 @@ func appendRange(eps []int, n int) []int {
 }
 
 // ParseMovie reads a movie's title and year from a filename.
-// reGluedYear finds a year run onto the title: "evildeadburn2006" -> "evildeadburn 2006"
+// reGluedYear finds a year run onto the title: "savingprivateryan1998" -> "savingprivateryan 1998"
 var reGluedYear = regexp.MustCompile(`([A-Za-z])((?:19|20)\d{2})(?:$|([^0-9]))`)
 
-// reGluedEp finds an episode number run onto the show: "southpark1x01", "southparks01e01"
+// reGluedEp finds an episode number run onto the show: "familyguy1x01", "familyguys01e01"
 var reGluedEp = regexp.MustCompile(`(?i)([a-z])(s\d{1,2}e\d{1,3}|\d{1,2}x\d{2,3})\b`)
 
 func ParseMovie(filename string) MovieInfo {

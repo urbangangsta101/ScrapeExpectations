@@ -17,13 +17,13 @@ func TestEmptyFoldersRemoved(t *testing.T) {
 	loadSettings()
 	scan, lib := filepath.Join(dir, "Downloads"), filepath.Join(dir, "TV Shows")
 	os.MkdirAll(lib, 0o755)
-	mk(t, scan, "tvshow/Star Trek S01/Star.Trek.S01E01.mkv", "tvshow/Star Trek S01/Star.Trek.S01E02.mkv", "tvshow/Star Trek S01/Thumbs.db",
-		"tvshow/Star.Trek.S02E01.mkv", "tvshow/desktop.ini", "other/keep.txt")
+	mk(t, scan, "tvshow/The Simpsons S01/The.Simpsons.S01E01.mkv", "tvshow/The Simpsons S01/The.Simpsons.S01E02.mkv", "tvshow/The Simpsons S01/Thumbs.db",
+		"tvshow/The.Simpsons.S02E01.mkv", "tvshow/desktop.ini", "other/keep.txt")
 	ids := addAll(t, "tv", scan)
 	reqs := []RenameReq{
-		{ID: ids["Star.Trek.S01E01.mkv"], NewName: "Star Trek - 1x01 - The Man Trap", Season: 1, Show: "Star Trek", Year: 1966},
-		{ID: ids["Star.Trek.S01E02.mkv"], NewName: "Star Trek - 1x02 - Charlie X", Season: 1, Show: "Star Trek", Year: 1966},
-		{ID: ids["Star.Trek.S02E01.mkv"], NewName: "Star Trek - 2x01 - Amok Time", Season: 2, Show: "Star Trek", Year: 1966},
+		{ID: ids["The.Simpsons.S01E01.mkv"], NewName: "The Simpsons - 1x01 - Bart the Genius", Season: 1, Show: "The Simpsons", Year: 1989},
+		{ID: ids["The.Simpsons.S01E02.mkv"], NewName: "The Simpsons - 1x02 - Homer's Odyssey", Season: 1, Show: "The Simpsons", Year: 1989},
+		{ID: ids["The.Simpsons.S02E01.mkv"], NewName: "The Simpsons - 2x01 - Bart the General", Season: 2, Show: "The Simpsons", Year: 1989},
 	}
 	s := currentSettings()
 	s.Organise = map[string]OrganiseOpt{"tv": {Action: "move", Path: lib}}
@@ -45,14 +45,14 @@ func TestEmptyFoldersRemoved(t *testing.T) {
 	if _, err := os.Stat(scan); err != nil {
 		t.Error("the scanned folder itself was removed")
 	}
-	want := "Star Trek (1966)/Season 01/Star Trek - 1x01 - The Man Trap.mkv, Star Trek (1966)/Season 01/Star Trek - 1x02 - Charlie X.mkv, Star Trek (1966)/Season 01/Thumbs.db, Star Trek (1966)/Season 02/Star Trek - 2x01 - Amok Time.mkv"
+	want := "Simpsons, The (1989)/Season 01/The Simpsons - 1x01 - Bart the Genius.mkv, Simpsons, The (1989)/Season 01/The Simpsons - 1x02 - Homer's Odyssey.mkv, Simpsons, The (1989)/Season 01/Thumbs.db, Simpsons, The (1989)/Season 02/The Simpsons - 2x01 - Bart the General.mkv"
 	if got := tree(lib); got != want {
 		t.Errorf("library: %s", got)
 	}
 	if _, _, _, err := undoLast(); err != nil {
 		t.Fatal(err)
 	}
-	if got := tree(scan); got != "other/keep.txt, tvshow/Star Trek S01/Star.Trek.S01E01.mkv, tvshow/Star Trek S01/Star.Trek.S01E02.mkv, tvshow/Star Trek S01/Thumbs.db, tvshow/Star.Trek.S02E01.mkv" {
+	if got := tree(scan); got != "other/keep.txt, tvshow/The Simpsons S01/The.Simpsons.S01E01.mkv, tvshow/The Simpsons S01/The.Simpsons.S01E02.mkv, tvshow/The Simpsons S01/Thumbs.db, tvshow/The.Simpsons.S02E01.mkv" {
 		t.Errorf("after undo: %s", got)
 	}
 }
@@ -63,9 +63,9 @@ func TestLibraryRemade(t *testing.T) {
 	os.Setenv("APPDATA", dir)
 	loadSettings()
 	scan, lib := filepath.Join(dir, "Downloads"), filepath.Join(dir, "Media", "Movies") // neither Media nor Movies exists
-	mk(t, scan, "battle.royale.mkv")
+	mk(t, scan, "casino.royale.mkv")
 	ids := addAll(t, "movie", scan)
-	reqs := []RenameReq{{ID: ids["battle.royale.mkv"], NewName: "Battle Royale (2000)", Show: "Battle Royale", Year: 2000}}
+	reqs := []RenameReq{{ID: ids["casino.royale.mkv"], NewName: "Casino Royale (2000)", Show: "Casino Royale", Year: 2000}}
 	s := currentSettings()
 	s.Organise = map[string]OrganiseOpt{"movie": {Action: "move", Path: lib}}
 	saveSettings(s)
@@ -76,7 +76,7 @@ func TestLibraryRemade(t *testing.T) {
 	}
 	for !j.status()["done"].(bool) {
 	}
-	if got := tree(lib); got != "Battle Royale (2000)/Battle Royale (2000).mkv" {
+	if got := tree(lib); got != "Casino Royale (2000)/Casino Royale (2000).mkv" {
 		t.Errorf("library: %q", got)
 	}
 	if _, _, _, err := undoLast(); err != nil {
@@ -85,7 +85,7 @@ func TestLibraryRemade(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(dir, "Media")); !os.IsNotExist(err) {
 		t.Error("undo left the library folders it made")
 	}
-	if got := tree(scan); got != "battle.royale.mkv" {
+	if got := tree(scan); got != "casino.royale.mkv" {
 		t.Errorf("after undo: %q", got)
 	}
 	if !mountArea("/media/someone") || !mountArea("/mnt") || mountArea("/home/someone") {
@@ -111,17 +111,17 @@ func TestLibraryRemadeTVMusic(t *testing.T) {
 	if got := currentSettings().Organise["music"].Path; got != muLib {
 		t.Fatalf("music path saved as %q", got)
 	}
-	mk(t, filepath.Join(dir, "scan"), "tv/Firefly.S01E01.mkv", "music/Creep.mp3")
+	mk(t, filepath.Join(dir, "scan"), "tv/Breaking.Bad.S01E01.mkv", "music/Creep.mp3")
 	tv := addAll(t, "tv", filepath.Join(dir, "scan", "tv"))
 	mu := addAll(t, "music", filepath.Join(dir, "scan", "music"))
-	treq := []RenameReq{{ID: tv["Firefly.S01E01.mkv"], NewName: "Firefly - 1x01 - Serenity", Show: "Firefly", Year: 2002, Season: 1}}
+	treq := []RenameReq{{ID: tv["Breaking.Bad.S01E01.mkv"], NewName: "Breaking Bad - 1x01 - Pilot", Show: "Breaking Bad", Year: 2008, Season: 1}}
 	mreq := []RenameReq{{ID: mu["Creep.mp3"], NewName: "01 - Creep", Tags: &tags.Tags{Artist: "Radiohead", Album: "Pablo Honey", Title: "Creep", Track: 1}}}
 	for _, c := range []struct {
 		mode string
 		reqs []RenameReq
 		lib  string
 		want string
-	}{{"tv", treq, tvLib, "Firefly (2002)/Season 01/Firefly - 1x01 - Serenity.mkv"}, {"music", mreq, muLib, "Radiohead/Radiohead - Pablo Honey/01 - Creep.mp3"}} {
+	}{{"tv", treq, tvLib, "Breaking Bad (2008)/Season 01/Breaking Bad - 1x01 - Pilot.mkv"}, {"music", mreq, muLib, "Radiohead/Radiohead - Pablo Honey/01 - Creep.mp3"}} {
 		_, _, batch := doRenames(c.reqs, false, c.mode)
 		j, err := startOrganise(c.mode, c.reqs, currentSettings().Organise[c.mode], batch)
 		if err != nil {
@@ -144,21 +144,21 @@ func TestSinglesFolder(t *testing.T) {
 	os.Setenv("APPDATA", dir)
 	loadSettings()
 	scan, lib := filepath.Join(dir, "scan"), filepath.Join(dir, "Music")
-	mk(t, scan, "wall/01 - In the Flesh.mp3", "wall/02 - The Thin Ice.mp3", "wall/Creep.mp3",
-		"one/Devil In I.mp3", "two/Karma Police.mp3", "two/Airbag.mp3")
+	mk(t, scan, "rumours/01 - Second Hand News.mp3", "rumours/02 - Dreams.mp3", "rumours/Creep.mp3",
+		"one/Numb.mp3", "two/Karma Police.mp3", "two/Airbag.mp3")
 	ids := addAll(t, "music", scan)
 	tg := func(artist, album, title string, n int) *tags.Tags {
 		return &tags.Tags{Artist: artist, Album: album, Title: title, Track: n, Year: 1979}
 	}
 	reqs := []RenameReq{
-		{ID: ids["01 - In the Flesh.mp3"], NewName: "01 - In the Flesh", Tags: tg("Pink Floyd", "The Wall", "In the Flesh", 1)},
-		{ID: ids["02 - The Thin Ice.mp3"], NewName: "02 - The Thin Ice", Tags: tg("Pink Floyd", "The Wall", "The Thin Ice", 2)},
+		{ID: ids["01 - Second Hand News.mp3"], NewName: "01 - Second Hand News", Tags: tg("Fleetwood Mac", "Rumours", "Second Hand News", 1)},
+		{ID: ids["02 - Dreams.mp3"], NewName: "02 - Dreams", Tags: tg("Fleetwood Mac", "Rumours", "Dreams", 2)},
 		{ID: ids["Creep.mp3"], NewName: "Radiohead - Creep", Tags: tg("Radiohead", "Creep", "Creep", 1)},                     // a single sitting with an album
-		{ID: ids["Devil In I.mp3"], NewName: "Slipknot - Devil In I", Tags: tg("Slipknot", "Devil In I", "Devil In I", 1)},   // alone in its folder
+		{ID: ids["Numb.mp3"], NewName: "Linkin Park - Numb", Tags: tg("Linkin Park", "Numb", "Numb", 1)},                     // alone in its folder
 		{ID: ids["Karma Police.mp3"], NewName: "06 - Karma Police", Tags: tg("Radiohead", "OK Computer", "Karma Police", 6)}, // looked up one by one,
 		{ID: ids["Airbag.mp3"], NewName: "01 - Airbag", Tags: tg("Radiohead", "OK Computer", "Airbag", 1)},                   // but both from one album
 	}
-	for _, n := range []string{"Creep.mp3", "Devil In I.mp3", "Karma Police.mp3", "Airbag.mp3"} {
+	for _, n := range []string{"Creep.mp3", "Numb.mp3", "Karma Police.mp3", "Airbag.mp3"} {
 		markSingle(ids[n], true)
 	}
 	s := currentSettings()
@@ -172,9 +172,9 @@ func TestSinglesFolder(t *testing.T) {
 	}
 	for !j.status()["done"].(bool) {
 	}
-	want := "Pink Floyd/Pink Floyd - The Wall/01 - In the Flesh.mp3, Pink Floyd/Pink Floyd - The Wall/02 - The Thin Ice.mp3, " +
+	want := "Fleetwood Mac/Fleetwood Mac - Rumours/01 - Second Hand News.mp3, Fleetwood Mac/Fleetwood Mac - Rumours/02 - Dreams.mp3, " +
 		"Radiohead/Radiohead - OK Computer/01 - Airbag.mp3, Radiohead/Radiohead - OK Computer/06 - Karma Police.mp3, " +
-		"Singles/Radiohead - Creep.mp3, Singles/Slipknot - Devil In I.mp3"
+		"Singles/Linkin Park - Numb.mp3, Singles/Radiohead - Creep.mp3"
 	if got := tree(lib); got != want {
 		t.Errorf("library:\n got %s\nwant %s\n%+v", got, want, j.status()["results"])
 	}
@@ -242,8 +242,8 @@ func TestMusicTagsOnRename(t *testing.T) {
 		os.MkdirAll(filepath.Join(dir, "m"), 0o755)
 		os.WriteFile(filepath.Join(dir, "m", "x.mp3"), src, 0o644)
 		ids := addAll(t, "music", filepath.Join(dir, "m"))
-		nt := tags.Tags{Title: "Devil In I", Artist: "Slipknot", AlbumArtist: "Slipknot", Album: "Gray", Track: 4, TrackTotal: 14, Year: 2014}
-		res, _, _ := doRenames([]RenameReq{{ID: ids["x.mp3"], NewName: "04 - Devil In I", Tags: &nt}}, write, "music")
+		nt := tags.Tags{Title: "Numb", Artist: "Linkin Park", AlbumArtist: "Linkin Park", Album: "Gray", Track: 4, TrackTotal: 14, Year: 2003}
+		res, _, _ := doRenames([]RenameReq{{ID: ids["x.mp3"], NewName: "04 - Numb", Tags: &nt}}, write, "music")
 		got, err := tags.Read(res[0].Path)
 		if err != nil {
 			t.Fatal(err, res)
@@ -252,7 +252,7 @@ func TestMusicTagsOnRename(t *testing.T) {
 		if strings.Contains(string(b), "Ripped by") || strings.Contains(string(b), "junk.com") || strings.Contains(string(b), "\x89PNG") {
 			t.Errorf("write=%v: old tags or art left (%+v)", write, res)
 		}
-		if write && (got.Title != "Devil In I" || got.AlbumArtist != "Slipknot" || got.Track != 4) {
+		if write && (got.Title != "Numb" || got.AlbumArtist != "Linkin Park" || got.Track != 4) {
 			t.Errorf("write: %+v", got)
 		}
 		if !write && (got.Title != "" || got.Artist != "") {
@@ -270,19 +270,19 @@ func TestDuplicateSinglesStaySingles(t *testing.T) {
 	s := currentSettings()
 	s.Organise = map[string]OrganiseOpt{"music": {Action: "move", Path: filepath.Join(dir, "lib"), SinglesFolder: true, SinglesArtistSong: true}}
 	saveSettings(s)
-	mk(t, dir, "e/Eric Prydz - Call on Me.mp3", "e/Eric Prydz - Call On Me (Original mix).mp3")
+	mk(t, dir, "e/Darude - Sandstorm.mp3", "e/Darude - Sandstorm (Original mix).mp3")
 	ids := addAll(t, "music", filepath.Join(dir, "e"))
-	a, b := ids["Eric Prydz - Call on Me.mp3"], ids["Eric Prydz - Call On Me (Original mix).mp3"]
+	a, b := ids["Darude - Sandstorm.mp3"], ids["Darude - Sandstorm (Original mix).mp3"]
 	markSingle(a, true)
 	markSingle(b, true)
-	t1 := tags.Tags{Artist: "Eric Prydz", Album: "Call on Me", Title: "Call on Me", Track: 1}
-	t2 := tags.Tags{Artist: "Eric Prydz", Album: "Call on Me", Title: "Call on Me", Track: 2}
-	reqs := []RenameReq{{ID: a, NewName: "01 - Call on Me", Tags: &t1}, {ID: b, NewName: "02 - Call on Me", Tags: &t2}}
+	t1 := tags.Tags{Artist: "Darude", Album: "Sandstorm", Title: "Sandstorm", Track: 1}
+	t2 := tags.Tags{Artist: "Darude", Album: "Sandstorm", Title: "Sandstorm", Track: 2}
+	reqs := []RenameReq{{ID: a, NewName: "01 - Sandstorm", Tags: &t1}, {ID: b, NewName: "02 - Sandstorm", Tags: &t2}}
 	if lone := loneSingles(reqs); !lone[a] || !lone[b] {
 		t.Errorf("lone: %v", lone)
 	}
 	nameSingles(reqs)
-	if reqs[0].NewName != "Eric Prydz - Call on Me" || reqs[1].NewName != "Eric Prydz - Call on Me" {
+	if reqs[0].NewName != "Darude - Sandstorm" || reqs[1].NewName != "Darude - Sandstorm" {
 		t.Errorf("names: %q %q", reqs[0].NewName, reqs[1].NewName)
 	}
 }

@@ -74,19 +74,19 @@ func TestOpenSubtitles(t *testing.T) {
 					feat(sub("en", 41, 25, false, false, false, 1, "Showgirls.S02E03"), "Ep", 2011, "The Showgirls", 2, 3),
 					feat(sub("en", 42, 25, false, false, false, 1, "Show.S02E04"), "Ep 4", 2010, "The Show", 2, 4),
 				}
-			case "evil dead burn": // OpenSubtitles' title search is loose
+			case "saving private ryan": // OpenSubtitles' title search is loose
 				data = []any{
-					feat(sub("en", 70, 23.976, false, false, false, 1, "Evil.Dead.1981.1080p"), "The Evil Dead", 1981, "", 0, 0),
-					feat(sub("en", 71, 23.976, false, false, false, 1, "Evil.Dead.Rise.2023"), "Evil Dead Rise", 2023, "", 0, 0),
-					feat(sub("en", 72, 23.976, false, false, false, 1, "Evil.Dead.Burn.2026.WEB"), "Evil Dead Burn", 2026, "", 0, 0),
-					feat(sub("fr", 73, 23.976, false, false, false, 1, "Evil.Dead.Burn.2026.FR"), "Evil Dead Burn", 2026, "", 0, 0),
-					feat(sub("en", 74, 23.976, false, false, false, 1, "Evil.Dead.Burn.1999"), "Evil Dead Burn", 1999, "", 0, 0),
+					feat(sub("en", 70, 23.976, false, false, false, 1, "The.Howling.1981.1080p"), "The Howling", 1981, "", 0, 0),
+					feat(sub("en", 71, 23.976, false, false, false, 1, "Howling.II.1985"), "Howling II", 1985, "", 0, 0),
+					feat(sub("en", 72, 23.976, false, false, false, 1, "Saving.Private.Ryan.1998.WEB"), "Saving Private Ryan", 1998, "", 0, 0),
+					feat(sub("fr", 73, 23.976, false, false, false, 1, "Saving.Private.Ryan.1998.FR"), "Saving Private Ryan", 1998, "", 0, 0),
+					feat(sub("en", 74, 23.976, false, false, false, 1, "Saving.Private.Ryan.1972"), "Saving Private Ryan", 1972, "", 0, 0),
 				}
 			}
 		case q.Get("tmdb_id") == "1000":
 			data = []any{sub("en", 80, 23.976, false, false, false, 1, "Anything.Goes"), sub("de", 81, 23.976, false, false, false, 1, "Ebenso")}
-		case q.Get("parent_imdb_id") == "121955" && q.Get("season_number") == "2" && q.Get("episode_number") == "3":
-			data = []any{sub("en", 90, 25, false, false, false, 1, "SP.S02E03")}
+		case q.Get("parent_imdb_id") == "182576" && q.Get("season_number") == "2" && q.Get("episode_number") == "3":
+			data = []any{sub("en", 90, 25, false, false, false, 1, "FG.S02E03")}
 		}
 		json.NewEncoder(w).Encode(map[string]any{"total_pages": pages, "total_count": len(data), "page": 1, "data": data})
 	})
@@ -140,17 +140,17 @@ func TestOpenSubtitles(t *testing.T) {
 		t.Errorf("fields mapped wrong: %+v", res)
 	}
 	// a title search keeps only the film asked about, in its year (give or take one)
-	res, _ = o.Search(ctx, SubQuery{Query: "Evil Dead Burn", Year: 2026})
+	res, _ = o.Search(ctx, SubQuery{Query: "Saving Private Ryan", Year: 1998})
 	if ids(res) != "72,73" {
-		t.Errorf("Evil Dead Burn: got %s, want 72,73", ids(res))
+		t.Errorf("Saving Private Ryan: got %s, want 72,73", ids(res))
 	}
 	// with a database ID, that's what is searched, and the title isn't needed
 	calls = nil
-	res, _ = o.Search(ctx, SubQuery{Query: "whatever", Year: 2026, TMDbID: "1000"})
+	res, _ = o.Search(ctx, SubQuery{Query: "whatever", Year: 1998, TMDbID: "1000"})
 	if ids(res) != "80,81" || len(calls) != 1 {
 		t.Errorf("tmdb id: %s %v", ids(res), calls)
 	}
-	res, _ = o.Search(ctx, SubQuery{Query: "South Park", Season: 2, Episode: 3, IMDbID: "tt0121955"})
+	res, _ = o.Search(ctx, SubQuery{Query: "Family Guy", Season: 2, Episode: 3, IMDbID: "tt0182576"})
 	if ids(res) != "90" {
 		t.Errorf("show imdb id: %s", ids(res))
 	}

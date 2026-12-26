@@ -7,9 +7,9 @@ func TestCorrect(t *testing.T) {
 		"godfathr":                "godfather",
 		"the shawshak redemption": "the shawshank redemption",
 		"avatr":                   "avatar",
-		"battle royal":            "battle royal",
+		"casino royal":            "casino royal",
 		"inception":               "inception",
-		"Evil Dead":               "Evil Dead",
+		"Howling":                 "Howling",
 	} {
 		if got := Correct(in); got != want {
 			t.Errorf("Correct(%q) = %q, want %q", in, got, want)

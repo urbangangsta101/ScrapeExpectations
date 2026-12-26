@@ -142,7 +142,7 @@
     <div class="settings-grid">
       <section>
         <h4>Naming</h4>
-        <label class="check block"><input type="checkbox" id="s_articleLast"> Move “The” to the end of titles<small>“Evil Dead, The (1981)” instead of “The Evil Dead (1981)”. Applies to movies and show names.</small></label>
+        <label class="check block"><input type="checkbox" id="s_articleLast"> Move “The” to the end of titles<small>“Howling, The (1981)” instead of “The Howling (1981)”. Applies to movies and show names.</small></label>
         <label class="field">TV episodes<input id="s_tvTemplate" spellcheck="false"><small>Default: <code>{show} - {season}x{episode:00} - {title}</code> → Lost - 1x03 - Tabula Rasa</small></label>
         <label class="field">Movies<input id="s_movieTemplate" spellcheck="false"><small>Default: <code>{title} ({year})</code> → Alien - Romulus (2024). Colons always become “ - ”.</small></label>
         <label class="field">Movie editions<select id="s_editionStyle"><option value="">Alien (1979) (Director's Cut)</option><option value="plex">Alien (1979) {edition-Director's Cut} (Plex's own style)</option></select><small>Unrated, Extended, Director's Cut and other cuts named in the file are added to the name. Two copies of one film are told apart by running time. Every cut goes in the same “Alien (1979)” folder.</small></label>
@@ -150,11 +150,11 @@
         <label class="check block"><input type="checkbox" id="s_renameSidecars"> Rename matching subtitle and .nfo files too<small>“Old Name.en.srt” follows “Old Name.mkv”.</small></label>
         <label class="check block"><input type="checkbox" id="s_clearOnRename"> Clear titles and tags from videos when renaming<small>Removes odd titles stored inside MP4, MKV and AVI files (players often show them instead of the file name). Audio and picture aren't touched. For music, Write tags does this: it replaces all of a song's tags with what the lookup found and blanks the rest.</small></label>
         <label class="check block"><input type="checkbox" id="s_renameSeasonFolders"> Rename season folders<small>A folder like “S01” holding season 1 episodes becomes “Season 01”. Only folders that clearly hold one season are changed.</small></label>
-        <label class="check block"><input type="checkbox" id="s_renameMovieSubs"> Rename subtitles in a movie's folder to match the movie<small>When a folder holds one movie: “evil.dead.english.srt” → “Evil Dead, The (1981).en.srt”. Languages become short codes; “forced” and “SDH” are kept.</small></label>
+        <label class="check block"><input type="checkbox" id="s_renameMovieSubs"> Rename subtitles in a movie's folder to match the movie<small>When a folder holds one movie: “the.howling.english.srt” → “Howling, The (1981).en.srt”. Languages become short codes; “forced” and “SDH” are kept.</small></label>
         <label class="check block"><input type="checkbox" id="s_renameMovieFolders"> Rename a movie's folder to match the movie<small>Only when the folder holds just that movie (plus subtitles, artwork or extras).</small></label>
         <label class="check block"><input type="checkbox" id="s_clearMusicOnRename"> Clear tags from music files when renaming<small>Every renamed song's tags are cleared: comments, web addresses, encoded-by, lyrics and the rest. With Write tags ticked, what the lookup found is then written in, so the song ends up with clean, complete tags; without it, the tags are left empty.</small></label>
         <label class="check block"><input type="checkbox" id="s_removeMusicArt"> Remove embedded artwork from music files<small>When tags are written or cleared on renaming, cover art stored inside MP3, FLAC, Ogg and M4A files is taken out too. Album art saved as a separate file (cover.jpg, folder.jpg) isn't affected.</small></label>
-        <label class="check block"><input type="checkbox" id="s_renameAlbumFolders"> Rename an album's folder to match the album<small>When every track in a folder is from the same album (by its tags), it's named as chosen under After renaming &gt; Music, e.g. “Pink Floyd - The Wall”. Cover art, cue sheets, logs and CD1/CD2 folders are fine; other tracks or folders leave it unchanged.</small></label>
+        <label class="check block"><input type="checkbox" id="s_renameAlbumFolders"> Rename an album's folder to match the album<small>When every track in a folder is from the same album (by its tags), it's named as chosen under After renaming &gt; Music, e.g. “Fleetwood Mac - Rumours”. Cover art, cue sheets, logs and CD1/CD2 folders are fine; other tracks or folders leave it unchanged.</small></label>
         <label class="check block"><input type="checkbox" id="s_alwaysAsk"> Always let me choose the match<small>Otherwise a clear single match is picked automatically.</small></label>
         <div class="field">Confirmation boxes<div class="cf-reset"><span id="cfSkipped"></span><button type="button" id="cfShowAgain">Show them again</button></div></div>
         <p class="hint">Changes to naming apply the next time you press Look up.</p>
@@ -202,7 +202,7 @@
           <select id="org_tv_action"><option value="">Leave them where they are</option><option value="move">Move into my TV folder</option><option value="copy">Copy into my TV folder</option></select>
           <input id="org_tv_path" placeholder="TV library folder, e.g. D:\TV" spellcheck="false">
           <button id="org_tv_browse" type="button">Browse…</button>
-          <small class="org-eg">→ <span>TV folder</span>\South Park (1997)\Season 01\South Park - 1x01 - …</small>
+          <small class="org-eg">→ <span>TV folder</span>\Family Guy (1997)\Season 01\Family Guy - 1x01 - …</small>
         </div>
         <div class="org-row">
           <span class="org-lbl">Movies</span>

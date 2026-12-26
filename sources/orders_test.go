@@ -34,8 +34,8 @@ func TestEpisodeOrderSources(t *testing.T) {
 			t.Error("episodes not embedded")
 		}
 		js(w, []any{
-			map[string]any{"season": 1, "number": 2, "name": "The Train Job", "_embedded": map[string]any{"episodes": []any{map[string]any{"id": 12995, "name": "The Train Job"}}}},
-			map[string]any{"season": 1, "number": 1, "name": "Serenity", "runtime": 120, "_embedded": map[string]any{"episodes": []any{map[string]any{"id": 13005}, map[string]any{"id": 13006}}}},
+			map[string]any{"season": 1, "number": 2, "name": "Cancer Man", "_embedded": map[string]any{"episodes": []any{map[string]any{"id": 12995, "name": "Cancer Man"}}}},
+			map[string]any{"season": 1, "number": 1, "name": "Pilot", "runtime": 120, "_embedded": map[string]any{"episodes": []any{map[string]any{"id": 13005}, map[string]any{"id": 13006}}}},
 		})
 	})
 	// TheTVDB
@@ -51,9 +51,9 @@ func TestEpisodeOrderSources(t *testing.T) {
 		}}})
 	})
 	mux.HandleFunc("/series/78874/episodes/dvd/eng", func(w http.ResponseWriter, r *http.Request) {
-		eps := []any{map[string]any{"id": 297989, "seasonNumber": 1, "number": 1, "name": "Serenity"}}
+		eps := []any{map[string]any{"id": 297989, "seasonNumber": 1, "number": 1, "name": "Pilot"}}
 		if r.URL.Query().Get("page") == "1" {
-			eps = []any{map[string]any{"id": 297990, "seasonNumber": 1, "number": 2, "name": "The Train Job"}}
+			eps = []any{map[string]any{"id": 297990, "seasonNumber": 1, "number": 2, "name": "Cancer Man"}}
 		}
 		next := any("x")
 		if r.URL.Query().Get("page") == "1" {
@@ -68,13 +68,13 @@ func TestEpisodeOrderSources(t *testing.T) {
 	mux.HandleFunc("/tv/episode_group/5b11", func(w http.ResponseWriter, r *http.Request) {
 		js(w, map[string]any{"groups": []any{
 			map[string]any{"name": "Specials", "order": 0, "episodes": []any{map[string]any{"id": 9, "name": "Here's How It Was", "order": 0}}},
-			map[string]any{"name": "Volume 1", "order": 1, "episodes": []any{map[string]any{"id": 1, "name": "Serenity", "order": 0}, map[string]any{"id": 2, "name": "The Train Job", "order": 1}}},
+			map[string]any{"name": "Volume 1", "order": 1, "episodes": []any{map[string]any{"id": 1, "name": "Pilot", "order": 0}, map[string]any{"id": 2, "name": "Cancer Man", "order": 1}}},
 		}})
 	})
 	mux.HandleFunc("/tv/episode_group/6c22", func(w http.ResponseWriter, r *http.Request) {
 		js(w, map[string]any{"groups": []any{
-			map[string]any{"name": "The beginning", "order": 0, "episodes": []any{map[string]any{"id": 1, "name": "Serenity", "order": 0}}},
-			map[string]any{"name": "The middle", "order": 1, "episodes": []any{map[string]any{"id": 3, "name": "Bushwhacked", "order": 0}}},
+			map[string]any{"name": "The beginning", "order": 0, "episodes": []any{map[string]any{"id": 1, "name": "Pilot", "order": 0}}},
+			map[string]any{"name": "The middle", "order": 1, "episodes": []any{map[string]any{"id": 3, "name": "Gray Matter", "order": 0}}},
 		}})
 	})
 	srv := httptest.NewServer(mux)
@@ -100,7 +100,7 @@ func TestEpisodeOrderSources(t *testing.T) {
 		t.Errorf("tvmaze orders %v %+v", err, o)
 	}
 	eps, err := TVMaze{}.OrderEpisodes(ctx, "180", "1")
-	if got := show(eps); err != nil || got != "13005:1x01 Serenity13006 | 12995:1x02 The Train Job" {
+	if got := show(eps); err != nil || got != "13005:1x01 Pilot13006 | 12995:1x02 Cancer Man" {
 		t.Errorf("tvmaze episodes %v %q", err, got)
 	}
 
@@ -110,7 +110,7 @@ func TestEpisodeOrderSources(t *testing.T) {
 		t.Errorf("tvdb orders %v %+v", err, o)
 	}
 	eps, err = tv.OrderEpisodes(ctx, "78874", "dvd")
-	if got := show(eps); err != nil || got != "297989:1x01 Serenity | 297990:1x02 The Train Job" {
+	if got := show(eps); err != nil || got != "297989:1x01 Pilot | 297990:1x02 Cancer Man" {
 		t.Errorf("tvdb episodes %v %q", err, got)
 	}
 
@@ -120,11 +120,11 @@ func TestEpisodeOrderSources(t *testing.T) {
 		t.Errorf("tmdb orders %v %+v", err, o)
 	}
 	eps, err = tm.OrderEpisodes(ctx, "1437", "5b11")
-	if got := show(eps); err != nil || got != "9:0x01 Here's How It Was | 1:1x01 Serenity | 2:1x02 The Train Job" {
+	if got := show(eps); err != nil || got != "9:0x01 Here's How It Was | 1:1x01 Pilot | 2:1x02 Cancer Man" {
 		t.Errorf("tmdb dvd %v %q", err, got)
 	}
 	eps, _ = tm.OrderEpisodes(ctx, "1437", "6c22") // groups numbered from 0 with no names: seasons 1 and 2
-	if got := show(eps); got != "1:1x01 Serenity | 3:2x01 Bushwhacked" {
+	if got := show(eps); got != "1:1x01 Pilot | 3:2x01 Gray Matter" {
 		t.Errorf("tmdb arcs %q", got)
 	}
 }

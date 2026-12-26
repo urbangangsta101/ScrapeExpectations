@@ -14,8 +14,8 @@ func TestTabsKeepApart(t *testing.T) {
 	os.Setenv("APPDATA", dir)
 	loadSettings()
 	root := filepath.Join(dir, "Downloads")
-	mk(t, root, "South Park - 1x01 - Cartman Gets an Anal Probe.mkv", "Firefly.S01E02.mkv", "The.Daily.Show.2023.05.01.mkv", "southpark1x02.mkv",
-		"Evil Dead, The (1981).mkv", "1917 (2019).mkv", "Apollo.13.1995.mkv", "Naruto - 005.mkv", "random clip.mkv")
+	mk(t, root, "Family Guy - 1x01 - Death Has a Shadow.mkv", "Breaking.Bad.S01E02.mkv", "The.Daily.Show.2023.05.01.mkv", "familyguy1x02.mkv",
+		"Howling, The (1981).mkv", "1917 (2019).mkv", "District.9.2009.mkv", "Naruto - 005.mkv", "random clip.mkv")
 	names := func(mode string) string {
 		list, _, _, err := addPathsEx([]string{root}, true, mode)
 		if err != nil {
@@ -28,10 +28,10 @@ func TestTabsKeepApart(t *testing.T) {
 		sort.Strings(o)
 		return strings.Join(o, ", ")
 	}
-	if got := names("movie"); got != "1917 (2019).mkv, Apollo.13.1995.mkv, Evil Dead, The (1981).mkv, Naruto - 005.mkv, random clip.mkv" || otherTabCount != 4 {
+	if got := names("movie"); got != "1917 (2019).mkv, District.9.2009.mkv, Howling, The (1981).mkv, Naruto - 005.mkv, random clip.mkv" || otherTabCount != 4 {
 		t.Errorf("movies tab: %s (%d left out)", got, otherTabCount)
 	}
-	if got := names("tv"); got != "Firefly.S01E02.mkv, Naruto - 005.mkv, South Park - 1x01 - Cartman Gets an Anal Probe.mkv, The.Daily.Show.2023.05.01.mkv, random clip.mkv, southpark1x02.mkv" || otherTabCount != 3 {
+	if got := names("tv"); got != "Breaking.Bad.S01E02.mkv, Family Guy - 1x01 - Death Has a Shadow.mkv, Naruto - 005.mkv, The.Daily.Show.2023.05.01.mkv, familyguy1x02.mkv, random clip.mkv" || otherTabCount != 3 {
 		t.Errorf("tv tab: %s (%d left out)", got, otherTabCount)
 	}
 }

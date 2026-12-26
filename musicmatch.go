@@ -9,11 +9,11 @@ import (
 )
 
 // Comparing a song in a file name or tags with a source's result: featured artists aside,
-// punctuation and a leading "The" ignored in artists ("3Oh3" = "3OH!3", "C90'S" = "The
-// C90s"), and a remix or other version compared apart from the title, allowing a typo.
+// punctuation and a leading "The" ignored in artists ("Blink182" = "blink-182", "B-52'S" = "The
+// B-52's"), and a remix or other version compared apart from the title, allowing a typo.
 
 var (
-	// "(feat. Katy Perry)", "[ft Someone]", or a trailing "feat. Someone"
+	// "(feat. Robert Smith)", "[ft Someone]", or a trailing "feat. Someone"
 	reFeatPart = regexp.MustCompile(`(?i)\s*[(\[]\s*(?:feat|ft|featuring|with)\b\.?[^)\]]*[)\]]|\s+(?:feat|ft|featuring)\b\.?\s.*$`)
 	// where featured artists start in an artist name
 	reArtistSplit = regexp.MustCompile(`(?i)\s+(?:feat\.?|ft\.?|featuring|vs\.?|x|with)\s+|\s*[(\[]\s*(?:feat|ft|featuring)\b\.?`)
@@ -23,7 +23,7 @@ var (
 	reIgnoreWord  = regexp.MustCompile(`(?i)\b(?:remaster(?:ed)?|digital(?:ly)?|deluxe|edition|mono|stereo|explicit|clean|single|bonus|track|(?:19|20)\d\d)\b`)
 )
 
-// mainArtist: the artist without featured ones ("3Oh3 Feat Katy Perry" -> "3Oh3").
+// mainArtist: the artist without featured ones ("Blink182 Feat Robert Smith" -> "Blink182").
 func mainArtist(a string) string {
 	if loc := reArtistSplit.FindStringIndex(a); loc != nil && loc[0] > 0 {
 		a = a[:loc[0]]
@@ -47,7 +47,7 @@ func songParts(title string) (base, version string) {
 		vs = append(vs, inner)
 		return " "
 	})
-	// "Song - Flight Facilities Remix", "Song - Live at Wembley"
+	// "Song - Paul Oakenfold Remix", "Song - Live at Wembley"
 	if a, b, ok := strings.Cut(t, " - "); ok && (reVersionWord.MatchString(b) || reIgnoreWord.MatchString(b)) {
 		t = a
 		vs = append(vs, b)
@@ -55,7 +55,7 @@ func songParts(title string) (base, version string) {
 	var keep []string
 	for _, v := range vs {
 		if !reVersionWord.MatchString(v) {
-			continue // a subtitle ("Heaven Is a Halfpipe (If I Die)") or a note, not a version
+			continue // a subtitle ("Can't Help Falling in Love (From Blue Hawaii)") or a note, not a version
 		}
 		v = sources.Normalize(reIgnoreWord.ReplaceAllString(v, " "))
 		switch v {
@@ -132,7 +132,7 @@ func titleScore(file, hit string) int {
 	case fv == "":
 		return 1 // a remix or live take when the file names none: only if nothing better
 	case hv == "":
-		return 0 // the file names a version ("Guitar Version"): the plain song, as a last resort
+		return 0 // the file names a version ("Acoustic Version"): the plain song, as a last resort
 	case near(squash(fv), squash(hv)):
 		return 3
 	}
@@ -188,7 +188,7 @@ func songSearches(a songAsk) []songAsk {
 		out = append(out, songAsk{t, ar, a.from})
 	}
 	ma := mainArtist(a.artist)
-	first := ma // "Warren G and Nate Dogg" -> "Warren G"
+	first := ma // "Kanye West and Jamie Foxx" -> "Kanye West"
 	for _, sep := range []string{" & ", ", ", " and ", " And ", " AND "} {
 		if x, _, ok := strings.Cut(first, sep); ok && strings.TrimSpace(x) != "" {
 			first = strings.TrimSpace(x)
@@ -198,7 +198,7 @@ func songSearches(a songAsk) []songAsk {
 	plain := strings.NewReplacer("'", "", "’", "").Replace(first)
 	add(t, ma)
 	add(naming.Correct(t), first)
-	add(reLetterNum.ReplaceAllString(t, "$1 $2"), first) // "Will2K" -> "Will 2K"
+	add(reLetterNum.ReplaceAllString(t, "$1 $2"), first) // "Summerof69" -> "Summer of '69"
 	if base, _ := songParts(a.title); base != "" {
 		add(base, plain)
 	}

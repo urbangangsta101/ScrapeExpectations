@@ -6,7 +6,7 @@ func TestEditions(t *testing.T) {
 	cases := []struct{ file, title, ed string }{
 		{"Alien.1979.Directors.Cut.1080p.BluRay.mkv", "Alien", "Director's Cut"},
 		{"Blade Runner (1982) Final Cut.mkv", "Blade Runner", "Final Cut"},
-		{"evil.dead.1981.unrated.mkv", "evil dead", "Unrated"},
+		{"the.howling.1981.unrated.mkv", "the howling", "Unrated"},
 		{"Aliens.1986.Special.Edition.mkv", "Aliens", "Special Edition"},
 		{"The.Lord.of.the.Rings.2001.EXTENDED.2160p.mkv", "The Lord of the Rings", "Extended"},
 		{"Uncut.Gems.2019.1080p.mkv", "Uncut Gems", ""},

@@ -177,7 +177,7 @@ func (o OpenSubtitles) Search(ctx context.Context, q SubQuery) ([]SubResult, err
 	// Both searches run and are combined: the file's hash finds subtitles made for this exact
 	// release; the ID search (or, without IDs, the title search) finds everything else for
 	// the film or episode. Every result must then be for the right film or episode: OpenSubtitles'
-	// title search is loose ("evil dead burn" also brings back Evil Dead and Evil Dead Rise).
+	// title search is loose ("saving private ryan" also brings back Howling and Howling Rise).
 	// Which ones fit the file is decided afterwards by frame rate, never by resolution.
 	seen := map[int64]int{}
 	out := []SubResult{}

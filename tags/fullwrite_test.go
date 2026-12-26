@@ -48,8 +48,8 @@ func TestFullWrite(t *testing.T) {
 	if _, err := os.Stat("testdata/fullwrite/in.mp3"); err != nil {
 		t.Skip("sample files missing")
 	}
-	nt := Tags{Title: "Devil In I", Artist: "Slipknot", AlbumArtist: "Slipknot", Album: ".5: The Gray Chapter", Genre: "Metal",
-		Track: 4, TrackTotal: 14, Disc: 1, DiscTotal: 1, Year: 2014}
+	nt := Tags{Title: "Numb", Artist: "Linkin Park", AlbumArtist: "Linkin Park", Album: "Meteora", Genre: "Metal",
+		Track: 4, TrackTotal: 14, Disc: 1, DiscTotal: 1, Year: 2003}
 	for _, ext := range []string{"mp3", "flac", "ogg", "m4a"} {
 		for _, removeArt := range []bool{false, true} {
 			dir := t.TempDir()
@@ -73,11 +73,11 @@ func TestFullWrite(t *testing.T) {
 					}
 				}
 			}
-			if got["title"] != "Devil In I" || got["artist"] != "Slipknot" || got["album"] != ".5: The Gray Chapter" || got["genre"] != "Metal" {
+			if got["title"] != "Numb" || got["artist"] != "Linkin Park" || got["album"] != "Meteora" || got["genre"] != "Metal" {
 				t.Errorf("%s: %v", ext, got)
 			}
 			aa := got["album_artist"] + got["albumartist"]
-			if aa != "Slipknot" {
+			if aa != "Linkin Park" {
 				t.Errorf("%s album artist: %v", ext, got)
 			}
 			if tr := got["track"] + got["tracknumber"]; tr != "4/14" && tr != "4" {
@@ -89,7 +89,7 @@ func TestFullWrite(t *testing.T) {
 			if hadArt && art == removeArt {
 				t.Errorf("%s removeArt=%v: art there %v", ext, removeArt, art)
 			}
-			if r, err := Read(p); err != nil || r.Title != "Devil In I" || r.Track != 4 || r.Year != 2014 {
+			if r, err := Read(p); err != nil || r.Title != "Numb" || r.Track != 4 || r.Year != 2003 {
 				t.Errorf("%s read back: %+v %v", ext, r, err)
 			}
 		}

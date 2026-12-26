@@ -12,7 +12,7 @@ import (
 	"mediarenamer/sources"
 )
 
-// "Stephen-King's-IT-1990-1080p-x264.mp4": the two-part 1990 miniseries in one file
+// "Stephen-King's-The-Stand-1994-1080p-x264.mp4": the 1994 miniseries in one file
 func TestMiniseries(t *testing.T) {
 	dir := t.TempDir()
 	os.Setenv("XDG_CONFIG_HOME", dir)
@@ -22,17 +22,17 @@ func TestMiniseries(t *testing.T) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/search/shows", func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Query().Get("q") {
-		case "IT", "It":
+		case "The Stand", "Stephen King's The Stand":
 			js(w, []any{
-				map[string]any{"show": map[string]any{"id": 7, "name": "It's Always Sunny in Philadelphia", "premiered": "2005-08-04"}},
-				map[string]any{"show": map[string]any{"id": 1, "name": "It", "premiered": "1990-11-18"}},
+				map[string]any{"show": map[string]any{"id": 7, "name": "The Stand", "premiered": "2020-12-17"}},
+				map[string]any{"show": map[string]any{"id": 1, "name": "The Stand", "premiered": "1994-05-08"}},
 			})
 		default:
 			js(w, []any{})
 		}
 	})
 	mux.HandleFunc("/shows/1", func(w http.ResponseWriter, r *http.Request) {
-		js(w, map[string]any{"name": "It", "premiered": "1990-11-18"})
+		js(w, map[string]any{"name": "The Stand", "premiered": "1994-05-08"})
 	})
 	mux.HandleFunc("/shows/1/episodes", func(w http.ResponseWriter, r *http.Request) {
 		js(w, []any{
@@ -50,14 +50,14 @@ func TestMiniseries(t *testing.T) {
 		s.SourceOrder["tv"][i] = e
 	}
 	saveSettings(s)
-	mk(t, dir, "m/Stephen-King's-IT-1990-1080p-x264.mp4", "m/IT 1990 english subs.srt")
+	mk(t, dir, "m/Stephen-King's-The-Stand-1994-1080p-x264.mp4", "m/The Stand 1994 english subs.srt")
 	ids := addAll(t, "movie", filepath.Join(dir, "m"))
-	id := ids["Stephen-King's-IT-1990-1080p-x264.mp4"]
+	id := ids["Stephen-King's-The-Stand-1994-1080p-x264.mp4"]
 	found := findMiniseries(context.Background(), id)
-	if !found.Found || found.Hit.Name != "It" || found.Hit.Year != 1990 || found.Episodes != 2 {
+	if !found.Found || found.Hit.Name != "The Stand" || found.Hit.Year != 1994 || found.Episodes != 2 {
 		t.Fatalf("found: %+v", found)
 	}
-	if !isWholePath(filepath.Join(dir, "m", "Stephen-King's-IT-1990-1080p-x264.mp4")) {
+	if !isWholePath(filepath.Join(dir, "m", "Stephen-King's-The-Stand-1994-1080p-x264.mp4")) {
 		t.Error("isWholePath")
 	}
 	res, err := matchTV(context.Background(), "tvmaze", found.Hit, []int{id})
@@ -65,8 +65,8 @@ func TestMiniseries(t *testing.T) {
 		t.Fatalf("match: %v %+v", err, res)
 	}
 	// the file's length can't be read here, so it's taken as the whole series
-	if res[0].NewName != "It (1990) - S01E01-E02 - Part 1 & Part 2" && res[0].NewName != "It - 1x01-1x02 - Part 1 & Part 2" {
-		t.Logf("name: %q", res[0].NewName)
+	if res[0].NewName != "Stand, The - 1x01 & 1x02 - Part 1 & Part 2" {
+		t.Errorf("name: %q", res[0].NewName)
 	}
 	if res[0].Status == "error" || res[0].Season != 1 {
 		t.Errorf("result: %+v", res[0])
@@ -79,8 +79,8 @@ func TestMiniseries(t *testing.T) {
 		t.Errorf("folder: %q (%+v)", got, results)
 	}
 	// a film is never taken for a miniseries without a year
-	mk(t, dir, "n/It.mp4")
-	nid := addAll(t, "movie", filepath.Join(dir, "n"))["It.mp4"]
+	mk(t, dir, "n/The Stand.mp4")
+	nid := addAll(t, "movie", filepath.Join(dir, "n"))["The Stand.mp4"]
 	if f := findMiniseries(context.Background(), nid); f.Found {
 		t.Errorf("no year: %+v", f)
 	}

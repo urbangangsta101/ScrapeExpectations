@@ -20,12 +20,12 @@ func TestLooseSongs(t *testing.T) {
 	os.Setenv("XDG_CONFIG_HOME", dir)
 	os.Setenv("APPDATA", dir)
 	loadSettings()
-	mk(t, filepath.Join(dir, "Music"), "04 - Devil In I.mp3", "01 - Speak to Me.mp3", "02 - Breathe.mp3", "Radiohead - Creep.mp3")
+	mk(t, filepath.Join(dir, "Music"), "04 - Numb.mp3", "01 - Speak to Me.mp3", "02 - Breathe.mp3", "Radiohead - Creep.mp3")
 	ids := addAll(t, "music", filepath.Join(dir, "Music"))
-	setTags(t, ids["04 - Devil In I.mp3"], tags.Tags{Artist: "Slipknot", Title: "Devil In I", Track: 4})
-	setTags(t, ids["01 - Speak to Me.mp3"], tags.Tags{Artist: "Pink Floyd", Album: "The Dark Side of the Moon", Track: 1})
-	setTags(t, ids["02 - Breathe.mp3"], tags.Tags{Artist: "Pink Floyd", Album: "The Dark Side of the Moon", Track: 2})
-	all := []int{ids["04 - Devil In I.mp3"], ids["01 - Speak to Me.mp3"], ids["02 - Breathe.mp3"], ids["Radiohead - Creep.mp3"]}
+	setTags(t, ids["04 - Numb.mp3"], tags.Tags{Artist: "Linkin Park", Title: "Numb", Track: 4})
+	setTags(t, ids["01 - Speak to Me.mp3"], tags.Tags{Artist: "Fleetwood Mac", Album: "The Dark Side of the Moon", Track: 1})
+	setTags(t, ids["02 - Breathe.mp3"], tags.Tags{Artist: "Fleetwood Mac", Album: "The Dark Side of the Moon", Track: 2})
+	all := []int{ids["04 - Numb.mp3"], ids["01 - Speak to Me.mp3"], ids["02 - Breathe.mp3"], ids["Radiohead - Creep.mp3"]}
 
 	groups := makeGroups("music", all)
 	if len(groups) != 2 || groups[0].Singles == groups[1].Singles {
@@ -50,19 +50,19 @@ func TestLooseSongs(t *testing.T) {
 		switch r.URL.Path {
 		case "/search/track":
 			switch r.URL.Query().Get("q") {
-			case `artist:"Slipknot" track:"Devil In I"`:
-				js(map[string]any{"data": []any{map[string]any{"id": 77, "title": "Devil In I", "artist": map[string]any{"name": "Slipknot"}, "album": map[string]any{"id": 9, "title": ".5: The Gray Chapter"}}}})
+			case `artist:"Linkin Park" track:"Numb"`:
+				js(map[string]any{"data": []any{map[string]any{"id": 77, "title": "Numb", "artist": map[string]any{"name": "Linkin Park"}, "album": map[string]any{"id": 9, "title": "Meteora"}}}})
 			case `artist:"Radiohead" track:"Creep"`:
 				js(map[string]any{"data": []any{map[string]any{"id": 88, "title": "Creep", "artist": map[string]any{"name": "Radiohead"}, "album": map[string]any{"id": 10, "title": "Pablo Honey"}}}})
 			default:
 				js(map[string]any{"data": []any{}})
 			}
 		case "/track/77":
-			js(map[string]any{"id": 77, "title": "Devil In I", "track_position": 4, "disk_number": 1, "release_date": "2014-10-17", "artist": map[string]any{"name": "Slipknot"}, "album": map[string]any{"id": 9, "title": ".5: The Gray Chapter"}})
+			js(map[string]any{"id": 77, "title": "Numb", "track_position": 4, "disk_number": 1, "release_date": "2003-03-25", "artist": map[string]any{"name": "Linkin Park"}, "album": map[string]any{"id": 9, "title": "Meteora"}})
 		case "/track/88":
 			js(map[string]any{"id": 88, "title": "Creep", "track_position": 2, "disk_number": 1, "release_date": "1993-02-22", "artist": map[string]any{"name": "Radiohead"}, "album": map[string]any{"id": 10, "title": "Pablo Honey"}})
 		case "/album/9":
-			js(map[string]any{"id": 9, "title": ".5: The Gray Chapter", "release_date": "2014-10-17", "genres": map[string]any{"data": []any{map[string]any{"name": "Metal"}}}})
+			js(map[string]any{"id": 9, "title": "Meteora", "release_date": "2003-03-25", "genres": map[string]any{"data": []any{map[string]any{"name": "Metal"}}}})
 		case "/album/10":
 			js(map[string]any{"id": 10, "title": "Pablo Honey", "release_date": "1993-02-22", "genres": map[string]any{"data": []any{map[string]any{"name": "Alternative"}}}})
 		}
@@ -78,9 +78,9 @@ func TestLooseSongs(t *testing.T) {
 		it, _ := getItem(r.ID)
 		got[it.Name] = r
 	}
-	d := got["04 - Devil In I.mp3"]
-	if d.Status != "warn" || d.NewName != "04 - Devil In I" || d.Tags == nil || d.Tags.Album != ".5: The Gray Chapter" || d.Tags.Year != 2014 || d.Tags.Genre != "Metal" {
-		t.Errorf("devil in i: %+v %+v", d, d.Tags)
+	d := got["04 - Numb.mp3"]
+	if d.Status != "warn" || d.NewName != "04 - Numb" || d.Tags == nil || d.Tags.Album != "Meteora" || d.Tags.Year != 2003 || d.Tags.Genre != "Metal" {
+		t.Errorf("numb: %+v %+v", d, d.Tags)
 	}
 	c := got["Radiohead - Creep.mp3"] // no tags: artist and title from the file name
 	if c.Tags == nil || c.Tags.Artist != "Radiohead" || c.Tags.Album != "Pablo Honey" || c.Tags.Track != 2 {
@@ -90,14 +90,14 @@ func TestLooseSongs(t *testing.T) {
 
 func TestTagSites(t *testing.T) {
 	for in, want := range map[string]string{
-		"Slipknot www.mp3crazy.com":           "Slipknot",
-		"[musicsite.co.uk] Slipknot":          "Slipknot",
-		"The Wall - downloaded from site.org": "The Wall - downloaded from",
-		"Pink Floyd (http://foo.net/x)":       "Pink Floyd",
-		"Will.i.am":                           "Will.i.am",
-		"Mr. Brightside":                      "Mr. Brightside",
-		"www.freemusic.ru":                    "",
-		"Devil In I | SongsLover.com":         "Devil In I",
+		"Linkin Park www.mp3crazy.com":       "Linkin Park",
+		"[musicsite.co.uk] Linkin Park":      "Linkin Park",
+		"Rumours - downloaded from site.org": "Rumours - downloaded from",
+		"Fleetwood Mac (http://foo.net/x)":   "Fleetwood Mac",
+		"Will.i.am":                          "Will.i.am",
+		"Mr. Brightside":                     "Mr. Brightside",
+		"www.freemusic.ru":                   "",
+		"Numb | SongsLover.com":              "Numb",
 	} {
 		if got := cleanTag(in); got != want {
 			t.Errorf("cleanTag(%q) = %q, want %q", in, got, want)
@@ -111,15 +111,15 @@ func TestSinglesAndAlbums(t *testing.T) {
 	os.Setenv("XDG_CONFIG_HOME", dir)
 	os.Setenv("APPDATA", dir)
 	loadSettings()
-	mk(t, dir, "A/01 - Sarcastrophe.mp3", "A/02 - AOV.mp3", "A/04 - Devil In I.mp3",
-		"B/04 - Devil In I.mp3", "B/Creep.mp3")
+	mk(t, dir, "A/01 - Somewhere I Belong.mp3", "A/02 - Faint.mp3", "A/04 - Numb.mp3",
+		"B/04 - Numb.mp3", "B/Creep.mp3")
 	a := addAll(t, "music", filepath.Join(dir, "A"))
 	b := addAll(t, "music", filepath.Join(dir, "B"))
-	gray := "www.metalsite.com .5: The Gray Chapter"
-	setTags(t, a["01 - Sarcastrophe.mp3"], tags.Tags{Artist: "Slipknot", Album: ".5: The Gray Chapter", Title: "Sarcastrophe", Track: 1})
-	setTags(t, a["02 - AOV.mp3"], tags.Tags{Artist: "Slipknot [metalsite.com]", Album: gray, Title: "AOV", Track: 2})
-	setTags(t, a["04 - Devil In I.mp3"], tags.Tags{Artist: "Slipknot", Album: "Devil In I - Single", Title: "Devil In I", Track: 1})
-	setTags(t, b["04 - Devil In I.mp3"], tags.Tags{Artist: "Slipknot", Album: ".5: The Gray Chapter", Title: "Devil In I", Track: 4})
+	gray := "www.rocksite.com Meteora"
+	setTags(t, a["01 - Somewhere I Belong.mp3"], tags.Tags{Artist: "Linkin Park", Album: "Meteora", Title: "Somewhere I Belong", Track: 1})
+	setTags(t, a["02 - Faint.mp3"], tags.Tags{Artist: "Linkin Park [rocksite.com]", Album: gray, Title: "Faint", Track: 2})
+	setTags(t, a["04 - Numb.mp3"], tags.Tags{Artist: "Linkin Park", Album: "Numb - Single", Title: "Numb", Track: 1})
+	setTags(t, b["04 - Numb.mp3"], tags.Tags{Artist: "Linkin Park", Album: "Meteora", Title: "Numb", Track: 4})
 	setTags(t, b["Creep.mp3"], tags.Tags{Artist: "Radiohead", Album: "Pablo Honey", Title: "Creep", Track: 2})
 	var all []int
 	for _, m := range []map[string]int{a, b} {
@@ -140,39 +140,39 @@ func TestSinglesAndAlbums(t *testing.T) {
 	if len(groups) != 2 || albumA == nil || singlesB == nil {
 		t.Fatalf("groups: %+v", groups)
 	}
-	if albumA.Query != ".5: The Gray Chapter" || albumA.Artist != "Slipknot" || len(albumA.Items) != 3 || len(albumA.Maybe) != 1 {
+	if albumA.Query != "Meteora" || albumA.Artist != "Linkin Park" || len(albumA.Items) != 3 || len(albumA.Maybe) != 1 {
 		t.Errorf("album A: %+v", albumA)
 	}
 	if len(singlesB.Items) != 2 {
 		t.Errorf("singles B: %+v", singlesB)
 	}
 
-	// iTunes: Devil In I is on the album and on a single; AOV is only on the album
+	// iTunes: Numb is on the album and on a single; Faint is only on the album
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		q := r.URL.Query()
 		res := []map[string]any{}
 		song := func(id int, name, coll string, n int) map[string]any {
-			return map[string]any{"wrapperType": "track", "kind": "song", "trackId": id, "trackName": name, "artistName": "Slipknot", "collectionName": coll,
-				"collectionId": 500, "trackNumber": n, "discNumber": 1, "releaseDate": "2014-10-17T07:00:00Z", "primaryGenreName": "Metal", "trackCount": 14}
+			return map[string]any{"wrapperType": "track", "kind": "song", "trackId": id, "trackName": name, "artistName": "Linkin Park", "collectionName": coll,
+				"collectionId": 500, "trackNumber": n, "discNumber": 1, "releaseDate": "2003-03-25T07:00:00Z", "primaryGenreName": "Metal", "trackCount": 14}
 		}
 		switch {
-		case r.URL.Path == "/search" && q.Get("entity") == "song" && q.Get("term") == "Devil In I Slipknot":
-			res = append(res, song(1, "Devil In I", ".5: The Gray Chapter", 4), song(2, "Devil In I", "Devil In I - Single", 1))
+		case r.URL.Path == "/search" && q.Get("entity") == "song" && q.Get("term") == "Numb Linkin Park":
+			res = append(res, song(1, "Numb", "Meteora", 4), song(2, "Numb", "Numb - Single", 1))
 		case r.URL.Path == "/search" && q.Get("entity") == "song" && q.Get("term") == "Creep Radiohead":
 			// not found as a song: the album from the tags is tried instead
 		case r.URL.Path == "/search" && q.Get("entity") == "album" && q.Get("term") == "Pablo Honey Radiohead":
 			res = append(res, map[string]any{"wrapperType": "collection", "collectionType": "Album", "collectionId": 600, "collectionName": "Pablo Honey", "artistName": "Radiohead", "trackCount": 12, "releaseDate": "1993-02-22T08:00:00Z"})
 		case r.URL.Path == "/lookup" && q.Get("id") == "2":
-			res = append(res, song(2, "Devil In I", "Devil In I - Single", 1))
+			res = append(res, song(2, "Numb", "Numb - Single", 1))
 		case r.URL.Path == "/lookup" && q.Get("id") == "1":
-			res = append(res, song(1, "Devil In I", ".5: The Gray Chapter", 4))
+			res = append(res, song(1, "Numb", "Meteora", 4))
 		case r.URL.Path == "/lookup" && q.Get("id") == "600":
 			res = append(res, map[string]any{"wrapperType": "collection", "collectionId": 600, "collectionName": "Pablo Honey", "artistName": "Radiohead", "trackCount": 2, "releaseDate": "1993-02-22T08:00:00Z", "primaryGenreName": "Alternative"},
 				map[string]any{"wrapperType": "track", "kind": "song", "trackId": 61, "trackName": "You", "artistName": "Radiohead", "trackNumber": 1, "discNumber": 1},
 				map[string]any{"wrapperType": "track", "kind": "song", "trackId": 62, "trackName": "Creep", "artistName": "Radiohead", "trackNumber": 2, "discNumber": 1})
 		case r.URL.Path == "/lookup" && q.Get("id") == "500":
-			res = append(res, map[string]any{"wrapperType": "collection", "collectionId": 500, "collectionName": ".5: The Gray Chapter", "artistName": "Slipknot", "trackCount": 3, "releaseDate": "2014-10-17T07:00:00Z", "primaryGenreName": "Metal"},
-				song(11, "Sarcastrophe", ".5: The Gray Chapter", 1), song(12, "AOV", ".5: The Gray Chapter", 2), song(1, "Devil In I", ".5: The Gray Chapter", 4))
+			res = append(res, map[string]any{"wrapperType": "collection", "collectionId": 500, "collectionName": "Meteora", "artistName": "Linkin Park", "trackCount": 3, "releaseDate": "2003-03-25T07:00:00Z", "primaryGenreName": "Metal"},
+				song(11, "Somewhere I Belong", "Meteora", 1), song(12, "Faint", "Meteora", 2), song(1, "Numb", "Meteora", 4))
 		}
 		json.NewEncoder(w).Encode(map[string]any{"resultCount": len(res), "results": res})
 	}))
@@ -188,22 +188,22 @@ func TestSinglesAndAlbums(t *testing.T) {
 	}
 	for _, r := range resA {
 		it, _ := getItem(r.ID)
-		if r.Status == "error" || r.Tags.Album != ".5: The Gray Chapter" {
+		if r.Status == "error" || r.Tags.Album != "Meteora" {
 			t.Errorf("A %s: %+v", it.Name, r)
 		}
-		if it.Name == "04 - Devil In I.mp3" && r.Tags.Track != 4 {
-			t.Errorf("A devil in i track %d", r.Tags.Track)
+		if it.Name == "04 - Numb.mp3" && r.Tags.Track != 4 {
+			t.Errorf("A numb track %d", r.Tags.Track)
 		}
 	}
-	// folder B: alone from their albums, so singles: Devil In I as its single release;
+	// folder B: alone from their albums, so singles: Numb as its single release;
 	// Creep isn't found as a song, so its album from the tags is used
 	resB := matchSongs(context.Background(), "itunes", singlesB.Items)
 	for _, r := range resB {
 		it, _ := getItem(r.ID)
 		switch it.Name {
-		case "04 - Devil In I.mp3":
-			if r.Tags == nil || r.Tags.Album != "Devil In I" {
-				t.Errorf("B devil in i: %+v %+v", r, r.Tags)
+		case "04 - Numb.mp3":
+			if r.Tags == nil || r.Tags.Album != "Numb" {
+				t.Errorf("B numb: %+v %+v", r, r.Tags)
 			}
 		case "Creep.mp3":
 			if r.Tags == nil || r.Tags.Album != "Pablo Honey" || r.Tags.Track != 2 {
@@ -219,29 +219,29 @@ func TestSongArtistFromName(t *testing.T) {
 	os.Setenv("XDG_CONFIG_HOME", dir)
 	os.Setenv("APPDATA", dir)
 	loadSettings()
-	mk(t, dir, "x/Slipknot - Devil In I.mp3")
+	mk(t, dir, "x/Linkin Park - Numb.mp3")
 	ids := addAll(t, "music", filepath.Join(dir, "x"))
-	id := ids["Slipknot - Devil In I.mp3"]
-	setTags(t, id, tags.Tags{Title: "Devil In I", Artist: "address.com"})
+	id := ids["Linkin Park - Numb.mp3"]
+	setTags(t, id, tags.Tags{Title: "Numb", Artist: "address.com"})
 	it, _ := getItem(id)
-	if qs := songQueries(it); qs[0].title != "Devil In I" || qs[0].artist != "Slipknot" {
+	if qs := songQueries(it); qs[0].title != "Numb" || qs[0].artist != "Linkin Park" {
 		t.Fatalf("queries: %+v", qs)
 	}
 	var terms []string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		q := r.URL.Query()
 		song := func(id int, artist string) map[string]any {
-			return map[string]any{"wrapperType": "track", "kind": "song", "trackId": id, "trackName": "Devil In I", "artistName": artist,
-				"collectionName": "Devil In I - Single", "trackNumber": 1, "discNumber": 1, "releaseDate": "2014-08-01T07:00:00Z"}
+			return map[string]any{"wrapperType": "track", "kind": "song", "trackId": id, "trackName": "Numb", "artistName": artist,
+				"collectionName": "Numb - Single", "trackNumber": 1, "discNumber": 1, "releaseDate": "2003-09-08T07:00:00Z"}
 		}
 		res := []map[string]any{}
 		switch {
 		case r.URL.Path == "/search":
 			terms = append(terms, q.Get("term"))
 			// a title-only search finds a cover by someone else first
-			res = append(res, song(7, "Tribute Band"), song(1, "Slipknot"))
+			res = append(res, song(7, "Tribute Band"), song(1, "Linkin Park"))
 		case r.URL.Path == "/lookup" && q.Get("id") == "1":
-			res = append(res, song(1, "Slipknot"))
+			res = append(res, song(1, "Linkin Park"))
 		case r.URL.Path == "/lookup" && q.Get("id") == "7":
 			res = append(res, song(7, "Tribute Band"))
 		}
@@ -252,7 +252,7 @@ func TestSongArtistFromName(t *testing.T) {
 	sources.ITunesBase = srv.URL
 	defer func() { sources.ITunesBase = old }()
 	res := matchSongs(context.Background(), "itunes", []int{id})
-	if len(res) != 1 || res[0].Tags == nil || res[0].Tags.Artist != "Slipknot" {
+	if len(res) != 1 || res[0].Tags == nil || res[0].Tags.Artist != "Linkin Park" {
 		t.Errorf("result: %+v %+v (searched %q)", res, res[0].Tags, terms)
 	}
 }
@@ -263,13 +263,13 @@ func TestSiteInAnyTag(t *testing.T) {
 	os.Setenv("XDG_CONFIG_HOME", dir)
 	os.Setenv("APPDATA", dir)
 	loadSettings()
-	mk(t, dir, "y/Slipknot - Devil In I.mp3", "y/Radiohead - Creep.mp3")
+	mk(t, dir, "y/Linkin Park - Numb.mp3", "y/Radiohead - Creep.mp3")
 	ids := addAll(t, "music", filepath.Join(dir, "y"))
 	// the album holds the address; title and artist tags are wrong
-	setTags(t, ids["Slipknot - Devil In I.mp3"], tags.Tags{Title: "Track 04", Artist: "Unknown", Album: "Best Hits [freemp3.net]"})
+	setTags(t, ids["Linkin Park - Numb.mp3"], tags.Tags{Title: "Track 04", Artist: "Unknown", Album: "Best Hits [freemp3.net]"})
 	setTags(t, ids["Radiohead - Creep.mp3"], tags.Tags{Title: "Creep", Artist: "Radiohead", Album: "Pablo Honey"}) // clean: tags first
-	it, _ := getItem(ids["Slipknot - Devil In I.mp3"])
-	if qs := songQueries(it); qs[0].title != "Devil In I" || qs[0].artist != "Slipknot" || qs[0].from != "its file name" {
+	it, _ := getItem(ids["Linkin Park - Numb.mp3"])
+	if qs := songQueries(it); qs[0].title != "Numb" || qs[0].artist != "Linkin Park" || qs[0].from != "its file name" {
 		t.Errorf("site in album tag: %+v", qs)
 	}
 	it, _ = getItem(ids["Radiohead - Creep.mp3"])
@@ -327,10 +327,10 @@ func TestSpacesInNames(t *testing.T) {
 	os.Setenv("APPDATA", dir)
 	loadSettings()
 	cases := map[string][2]string{
-		"Eric Prydz  - Call on Me.mp3":     {"Eric Prydz", "Call on Me"},
-		"Eric  Prydz -  Call  on Me.mp3":   {"Eric Prydz", "Call on Me"},
-		"Eric Prydz -Call on Me.mp3":       {"Eric Prydz", "Call on Me"},
-		"Eric Prydz- Call on Me.mp3":       {"Eric Prydz", "Call on Me"},
+		"Darude  - Sandstorm.mp3":          {"Darude", "Sandstorm"},
+		"Daft  Punk -  Get  Lucky.mp3":     {"Daft Punk", "Get Lucky"},
+		"Darude -Sandstorm.mp3":            {"Darude", "Sandstorm"},
+		"Darude- Sandstorm.mp3":            {"Darude", "Sandstorm"},
 		"Jay-Z - Empire State of Mind.mp3": {"Jay-Z", "Empire State of Mind"},
 		"05   Jay-Z -  99 Problems.mp3":    {"Jay-Z", "99 Problems"},
 	}
@@ -347,7 +347,7 @@ func TestSpacesInNames(t *testing.T) {
 			t.Errorf("%q: artist %q title %q", n, artist, title)
 		}
 	}
-	if cleanTag("Eric   Prydz ") != "Eric Prydz" {
+	if cleanTag("Daft   Punk ") != "Daft Punk" {
 		t.Error("cleanTag spaces")
 	}
 }

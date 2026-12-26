@@ -64,10 +64,10 @@ func search(ctx context.Context, mode, source, query, artist string, year, track
 	if err != nil {
 		return nil, -1, err
 	}
-	// words run together in the file name ("evildeadburn"): when nothing found matches the
+	// words run together in the file name ("savingprivateryan"): when nothing found matches the
 	// name as written, split it into words and search again; then try fixing misspelt words
 	// when nothing found is the title or a letter or two from it, try a few likely spelling
-	// fixes ("battleroyal" -> "battle royale"), keeping results only if they're close
+	// fixes ("casinoroyal" -> "casino royale"), keeping results only if they're close
 	defer func() {
 		if err != nil || mode == "music" || sources.AnyClose(hits, query) {
 			return
@@ -87,7 +87,7 @@ func search(ctx context.Context, mode, source, query, artist string, year, track
 		for _, q := range naming.Variants(seg, 4) {
 			add(q)
 		}
-		// each longer word alone: "battle" brings up Battle Royale when "battle royal" finds nothing
+		// each longer word alone: "casino" brings up Casino Royale when "casino royal" finds nothing
 		if ws := strings.Fields(seg); len(ws) > 1 && len(ws) <= 3 {
 			sort.SliceStable(ws, func(i, j int) bool { return len(ws[i]) > len(ws[j]) })
 			for _, w := range ws[:min(2, len(ws))] {
@@ -723,7 +723,7 @@ func albumGaps(alb *sources.Album, used map[int]bool) (string, bool) {
 	if len(alb.Tracks) == 0 {
 		return "", false
 	}
-	// named like the TV notes: "Pink Floyd - The Wall (1979): Missing 2 of 26 tracks (...)"
+	// named like the TV notes: "Fleetwood Mac - Rumours (1977): Missing 2 of 26 tracks (...)"
 	who := alb.Title
 	if alb.Artist != "" {
 		who = alb.Artist + " - " + who

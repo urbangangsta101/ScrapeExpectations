@@ -9,7 +9,7 @@ import (
 
 // Options controls how names are written.
 type Options struct {
-	ArticleLast bool // "Evil Dead, The (1981)" instead of "The Evil Dead (1981)"
+	ArticleLast bool // "Howling, The (1981)" instead of "The Howling (1981)"
 }
 
 // Default name templates. Tokens are written as {name} or {name:00} for zero padding.
@@ -45,7 +45,7 @@ func CleanTitle(s string) string {
 var reThe = regexp.MustCompile(`^(?i)(the)\s+(.+)$`)
 
 // ArticleLast moves a leading "The" to the end of the main title:
-// "The Evil Dead" -> "Evil Dead, The"
+// "The Howling" -> "Howling, The"
 // "The Lord of the Rings - The Two Towers" -> "Lord of the Rings, The - The Two Towers"
 func ArticleLast(title string) string {
 	main, sub := title, ""
@@ -205,7 +205,7 @@ func PartMarker(title string) (base string, part int, ok bool) {
 	return strings.TrimSpace(m[1]), part, true
 }
 
-// ShowFolder is the folder a show's seasons go in: "South Park (1997)".
+// ShowFolder is the folder a show's seasons go in: "Family Guy (1997)".
 func ShowFolder(show string, year int, opt Options) string {
 	show = CleanTitle(show)
 	if opt.ArticleLast {

@@ -10,7 +10,7 @@ import (
 	"mediarenamer/sources"
 )
 
-// A TV miniseries in one file ("Stephen-King's-IT-1990-1080p.mp4"): named like a movie,
+// A TV miniseries in one file ("Stephen-King's-The-Stand-1994-1080p.mp4"): named like a movie,
 // so it lands on the Movies tab, where no film is found. Its title and year are then
 // looked for among TV shows; a show from that year with one short season is taken as the
 // file holding the whole series, and it moves to the TV Shows tab as S01E01-E02 and so on.
@@ -48,7 +48,7 @@ func findMiniseries(ctx context.Context, id int) MiniFind {
 	}
 	queries := []string{p.Title}
 	if q := rePossOf.ReplaceAllString(p.Title, ""); q != p.Title && q != "" {
-		queries = append(queries, q) // "Stephen King's IT" is also listed as "It"
+		queries = append(queries, q) // "Stephen King's The Stand" is also listed as "The Stand"
 	}
 	s := currentSettings()
 	for _, e := range s.SourceOrder["tv"] {

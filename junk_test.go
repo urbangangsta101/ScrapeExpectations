@@ -68,12 +68,12 @@ func TestJunkOnRename(t *testing.T) {
 	os.Setenv("XDG_CONFIG_HOME", dir)
 	os.Setenv("APPDATA", dir)
 	loadSettings()
-	mk(t, filepath.Join(dir, "DL"), "evil.dead.1981/evil.dead.1981.mkv", "evil.dead.1981/evil.dead.english.srt",
-		"evil.dead.1981/RARBG.txt", "evil.dead.1981/www.site.url", "evil.dead.1981/Thumbs.db", "evil.dead.1981/.DS_Store",
-		"evil.dead.1981/._evil.dead.1981.mkv", "evil.dead.1981/__MACOSX/._x", "evil.dead.1981/Sample/sample.mkv",
+	mk(t, filepath.Join(dir, "DL"), "the.howling.1981/the.howling.1981.mkv", "the.howling.1981/the.howling.english.srt",
+		"the.howling.1981/RARBG.txt", "the.howling.1981/www.site.url", "the.howling.1981/Thumbs.db", "the.howling.1981/.DS_Store",
+		"the.howling.1981/._the.howling.1981.mkv", "the.howling.1981/__MACOSX/._x", "the.howling.1981/Sample/sample.mkv",
 		"other/keep.jpg", "other/song.mp3")
 	ids := addAll(t, "movie", filepath.Join(dir, "DL"))
-	reqs := []RenameReq{{ID: ids["evil.dead.1981.mkv"], NewName: "Evil Dead, The (1981)"}}
+	reqs := []RenameReq{{ID: ids["the.howling.1981.mkv"], NewName: "Howling, The (1981)"}}
 	if n := len(planJunk("movie", reqs)); n != 0 {
 		t.Fatalf("junk planned while switched off: %d", n)
 	}
@@ -95,8 +95,8 @@ func TestJunkOnRename(t *testing.T) {
 		}
 		return nil
 	})
-	want := []string{"Evil Dead, The (1981)", "Evil Dead, The (1981)/Evil Dead, The (1981).mkv", "Evil Dead, The (1981)/Evil Dead, The (1981).en.srt",
-		"Evil Dead, The (1981)/Sample", "Evil Dead, The (1981)/Sample/sample.mkv", "other", "other/keep.jpg", "other/song.mp3"}
+	want := []string{"Howling, The (1981)", "Howling, The (1981)/Howling, The (1981).mkv", "Howling, The (1981)/Howling, The (1981).en.srt",
+		"Howling, The (1981)/Sample", "Howling, The (1981)/Sample/sample.mkv", "other", "other/keep.jpg", "other/song.mp3"}
 	for _, w := range want {
 		if !got[w] {
 			t.Errorf("missing %s", w)

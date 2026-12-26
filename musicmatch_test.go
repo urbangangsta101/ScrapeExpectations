@@ -24,13 +24,13 @@ func TestHardSongNames(t *testing.T) {
 		artist, title string
 	}
 	catalog := []song{
-		{1, "3OH!3", "Starstrukk (feat. Katy Perry)"}, {2, "Tribute Kids", "Starstrukk"}, {3, "Lady Gaga", "Starstruck"},
-		{10, "The C90s", "Shine a Light (Flight Facilities Remix)"}, {11, "The C90s", "Shine a Light"}, {12, "The Rolling Stones", "Shine a Light"},
-		{20, "OPM", "Heaven Is a Halfpipe (If I Die)"}, {21, "OPM", "El Capitan"},
-		{30, "Warren G", "Regulate (feat. Nate Dogg)"}, {31, "Warren G", "This D.J."}, {32, "Regulators Inc", "Regulators"},
-		{40, "Will Smith", "Will 2K"}, {41, "Will Smith", "Wild Wild West"},
-		{50, "Evanescence", "My Immortal"}, {51, "Evanescence", "My Immortal (Live)"}, {52, "Evanescence", "Bring Me to Life"},
-		{60, "Eric Prydz", "Call on Me"}, {61, "Eric Prydz", "Call on Me (Radio Edit)"},
+		{1, "blink-182", "All of This (feat. Robert Smith)"}, {2, "Tribute Kids", "All of This"}, {3, "Lady Gaga", "All of These"},
+		{10, "The B-52's", "Love Shack (Paul Oakenfold Remix)"}, {11, "The B-52's", "Love Shack"}, {12, "The Rolling Stones", "Love Shack"},
+		{20, "Elvis Presley", "Can't Help Falling in Love (From Blue Hawaii)"}, {21, "Elvis Presley", "Hound Dog"},
+		{30, "Kanye West", "Gold Digger (feat. Jamie Foxx)"}, {31, "Kanye West", "Stronger"}, {32, "Gold Diggers Inc", "Gold Diggers"},
+		{40, "Bryan Adams", "Summer of '69"}, {41, "Bryan Adams", "Run to You"},
+		{50, "Oasis", "Wonderwall"}, {51, "Oasis", "Wonderwall (Live)"}, {52, "Oasis", "Champagne Supernova"},
+		{60, "Darude", "Sandstorm"}, {61, "Darude", "Sandstorm (Radio Edit)"},
 	}
 	item := func(s song) map[string]any {
 		return map[string]any{"wrapperType": "track", "kind": "song", "trackId": s.id, "trackName": s.title, "artistName": s.artist,
@@ -71,13 +71,13 @@ func TestHardSongNames(t *testing.T) {
 	defer func() { sources.ITunesBase = old }()
 
 	cases := map[string]string{
-		"25 3Oh3 Feat Katy Perry - Starstrukk.mp3":           "3OH!3|Starstrukk (feat. Katy Perry)",
-		"C90'S - Shine A Light (Flight Facilites Remix).mp3": "The C90s|Shine a Light (Flight Facilities Remix)",
-		"OPM - Heaven Is Halfpipe.mp3":                       "OPM|Heaven Is a Halfpipe (If I Die)",
-		"Warren G and Nate Dogg - Regulaters.mp3":            "Warren G|Regulate (feat. Nate Dogg)",
-		"Will Smith - Will2K.mp3":                            "Will Smith|Will 2K",
-		"Evanescence - My Immortal (Guitar Version).mp3":     "Evanescence|My Immortal",
-		"Eric Prydz - Call On Me (Original mix).mp3":         "Eric Prydz|Call on Me",
+		"12 Blink182 Feat Robert Smith - All Of This.mp3": "blink-182|All of This (feat. Robert Smith)",
+		"B-52'S - Love Shack (Paul Oakenfeld Remix).mp3":  "The B-52's|Love Shack (Paul Oakenfold Remix)",
+		"Elvis Presley - Cant Help Falling Love.mp3":      "Elvis Presley|Can't Help Falling in Love (From Blue Hawaii)",
+		"Kanye West and Jamie Foxx - Gold Digga.mp3":      "Kanye West|Gold Digger (feat. Jamie Foxx)",
+		"Bryan Adams - Summerof69.mp3":                    "Bryan Adams|Summer of '69",
+		"Oasis - Wonderwall (Acoustic Version).mp3":       "Oasis|Wonderwall",
+		"Darude - Sandstorm (Original mix).mp3":           "Darude|Sandstorm",
 	}
 	var names []string
 	for n := range cases {
@@ -100,15 +100,15 @@ func TestHardSongNames(t *testing.T) {
 	}
 	// and the wrong ones stay wrong
 	for _, c := range []struct{ file, hit string }{
-		{"Shine A Light (Flight Facilites Remix)", "Shine a Light"},
-		{"Starstrukk", "Starstruck"},
+		{"Love Shack (Paul Oakenfeld Remix)", "Love Shack"},
+		{"All of This", "All of These"},
 		{"Cats", "Cars"},
 	} {
-		if sc := titleScore(c.file, c.hit); sc > 0 && c.file != "Starstrukk" || c.file == "Cats" && sc >= 0 {
+		if sc := titleScore(c.file, c.hit); sc > 0 && c.file != "All of This" || c.file == "Cats" && sc >= 0 {
 			t.Errorf("%q matched %q", c.file, c.hit)
 		}
 	}
-	if artistMatches("C90'S", "The Rolling Stones") || !artistMatches("3Oh3 Feat Katy Perry", "3OH!3") || !artistMatches("C90'S", "The C90s") {
+	if artistMatches("B-52'S", "The Rolling Stones") || !artistMatches("Blink182 Feat Robert Smith", "blink-182") || !artistMatches("B-52'S", "The B-52's") {
 		t.Error("artistMatches")
 	}
 }
@@ -121,31 +121,31 @@ func TestDupes(t *testing.T) {
 	os.Setenv("APPDATA", dir)
 	loadSettings()
 	scan := filepath.Join(dir, "scan")
-	mk(t, scan, "x/Eric Prydz - Call on Me.mp3", "x/My Immortal.mp3", "x/My Immortal live.mp3")
-	os.WriteFile(filepath.Join(scan, "x", "Eric Prydz - Call On Me (Original mix).mp3"), make([]byte, 9000), 0o644) // the larger copy
+	mk(t, scan, "x/Darude - Sandstorm.mp3", "x/Wonderwall.mp3", "x/Wonderwall live.mp3")
+	os.WriteFile(filepath.Join(scan, "x", "Darude - Sandstorm (Original mix).mp3"), make([]byte, 9000), 0o644) // the larger copy
 	ids := addAll(t, "music", scan)
 	tg := func(a, ti string) *tags.Tags { return &tags.Tags{Artist: a, Title: ti} }
 	marks := findDupes("music", []dupIn{
-		{ID: ids["Eric Prydz - Call on Me.mp3"], Tags: tg("Eric Prydz", "Call on Me")},
-		{ID: ids["Eric Prydz - Call On Me (Original mix).mp3"], Tags: tg("Eric Prydz", "Call On Me (Original Mix)")},
-		{ID: ids["My Immortal.mp3"], Tags: tg("Evanescence", "My Immortal")},
-		{ID: ids["My Immortal live.mp3"], Tags: tg("Evanescence", "My Immortal (Live)")}, // a different take: not a duplicate
+		{ID: ids["Darude - Sandstorm.mp3"], Tags: tg("Darude", "Sandstorm")},
+		{ID: ids["Darude - Sandstorm (Original mix).mp3"], Tags: tg("Darude", "Sandstorm (Original Mix)")},
+		{ID: ids["Wonderwall.mp3"], Tags: tg("Oasis", "Wonderwall")},
+		{ID: ids["Wonderwall live.mp3"], Tags: tg("Oasis", "Wonderwall (Live)")}, // a different take: not a duplicate
 	})
-	if len(marks) != 2 || marks[0].ID != ids["Eric Prydz - Call On Me (Original mix).mp3"] || marks[0].Role != "keep" ||
-		marks[1].ID != ids["Eric Prydz - Call on Me.mp3"] || marks[1].Role != "dupe" {
+	if len(marks) != 2 || marks[0].ID != ids["Darude - Sandstorm (Original mix).mp3"] || marks[0].Role != "keep" ||
+		marks[1].ID != ids["Darude - Sandstorm.mp3"] || marks[1].Role != "dupe" {
 		t.Fatalf("marks: %+v", marks)
 	}
 	moved, notes := moveDupes([]int{marks[1].ID}, []string{scan})
 	if len(moved) != 1 || len(notes) != 0 {
 		t.Fatalf("moved %v notes %v", moved, notes)
 	}
-	if got := tree(scan); got != "Duplicates/Eric Prydz - Call on Me.mp3, x/Eric Prydz - Call On Me (Original mix).mp3, x/My Immortal live.mp3, x/My Immortal.mp3" {
+	if got := tree(scan); got != "Duplicates/Darude - Sandstorm.mp3, x/Darude - Sandstorm (Original mix).mp3, x/Wonderwall live.mp3, x/Wonderwall.mp3" {
 		t.Errorf("after move: %s", got)
 	}
 	if _, _, _, err := undoLast(); err != nil {
 		t.Fatal(err)
 	}
-	if got := tree(scan); got != "x/Eric Prydz - Call On Me (Original mix).mp3, x/Eric Prydz - Call on Me.mp3, x/My Immortal live.mp3, x/My Immortal.mp3" {
+	if got := tree(scan); got != "x/Darude - Sandstorm (Original mix).mp3, x/Darude - Sandstorm.mp3, x/Wonderwall live.mp3, x/Wonderwall.mp3" {
 		t.Errorf("after undo: %s", got)
 	}
 }
