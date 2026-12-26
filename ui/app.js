@@ -1165,7 +1165,7 @@ function fillAlbum(t, a) {
     .replace(/[\\/]/g, ' ').replace(/\(\)|\[\]/g, '').replace(/\s+/g, ' ').replace(/^[\s\-_.]+|[\s\-_.]+$/g, '');
 }
 function drawAlbumEg() {
-  const a = { artist: 'Fleetwood Mac', album: 'Rumours', year: '1979', genre: 'Rock' };
+  const a = { artist: 'Fleetwood Mac', album: 'Rumours', year: '1977', genre: 'Rock' };
   const folder = (musicLayout().nested ? 'Fleetwood Mac\\' : '') + fillAlbum(albumTmpl(), a);
   $('musicEg').textContent = folder + '\\01 - Second Hand News.flac';
 }

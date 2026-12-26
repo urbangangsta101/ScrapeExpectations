@@ -428,7 +428,7 @@ empty. Paths pasted into Settings are tidied: spaces and the quote marks Explore
 nearest folder left is /media, /mnt and so on), it isn't made, so files never land on
 the system disk by mistake: plug the drive in and try again.
 Files are placed the way Plex expects:
-  TV:     <TV folder>\Family Guy (1997)\Season 01\Family Guy - 1x01 - ....mkv
+  TV:     <TV folder>\Family Guy (1999)\Season 01\Family Guy - 1x01 - ....mkv
   Movies: <Movies folder>\The Matrix (1999)\The Matrix (1999).mkv
   Music:  <Music folder>\Fleetwood Mac\Rumours (1977)\01 - Second Hand News.flac
           or <Music folder>\Fleetwood Mac - Rumours\01 - Second Hand News.flac
